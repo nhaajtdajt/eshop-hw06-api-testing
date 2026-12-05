@@ -200,7 +200,7 @@ def render_pdfs(output):
             if raw.startswith("# "):
                 story.append(Paragraph(formatted(raw[2:]), styles["title"]))
             elif raw.startswith("##"):
-                if name == "Report.pdf" and raw.startswith("## AI Audit Report"):
+                if name == "Report.pdf" and raw == "## Phụ lục AI":
                     story.append(PageBreak())
                 story.append(Paragraph(formatted(raw.lstrip("# ")), styles["heading"]))
             else:

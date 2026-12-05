@@ -40,9 +40,7 @@ Chạy B-16 với giỏ trống và số lượng 0. Kỳ vọng API từ chối
 
 ## Quan sát về hợp đồng phản hồi lỗi
 
-- Detail sản phẩm trả HTTP 200 cho các ID không trỏ đến sản phẩm ở A-24–29. Xác nhận hợp đồng cho tài nguyên vắng trước khi chốt bug.
-- Xóa tài khoản trả HTTP 200 ở C-27–32, kể cả ID sai miền hoặc không tồn tại. C-33 xác minh danh sách không đổi. Xác nhận quy tắc mã lỗi và idempotency trước khi chốt bug.
-- Các ca B-23–33 khảo sát validation dự kiến cho trường ngoài `quantity`. API không mô tả đầy đủ các lỗi validation này.
+Các nhận định về 23 ca thiếu hợp đồng mã lỗi nằm trong phần đối chiếu và sheet **Oracle Decisions**. [Báo cáo chính](report.md)
 
 ## Rà soát phòng thủ Pool C
 
