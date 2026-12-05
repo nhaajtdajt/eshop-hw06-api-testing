@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { adminCases } from './cases/admin.mjs';
 import { cartCases } from './cases/cart.mjs';
 import { catalogCases } from './cases/catalog.mjs';
+import { reviewCases } from './cases/student-revised.mjs';
 import { check, jsonContent, request, scope, status, STUDENT_ID, SUT_COMMIT } from './cases/shared.mjs';
 
 export const cases = [...catalogCases, ...cartCases, ...adminCases];
@@ -63,9 +64,9 @@ function makeItem(id, name, step, first = false) {
     header.push({key: 'Authorization', value: `Bearer ${token}`});
   }
   const input = {method: step.method, header, url: urlFor(step), description: name};
-  if (step.body !== undefined) {
+  if (step.body !== undefined || step.rawBody !== undefined) {
     header.push({key: 'Content-Type', value: 'application/json'});
-    input.body = {mode: 'raw', raw: JSON.stringify(step.body, null, 2), options: {raw: {language: 'json'}}};
+    input.body = {mode: 'raw', raw: step.rawBody ?? JSON.stringify(step.body, null, 2), options: {raw: {language: 'json'}}};
   }
   const assertionScript = [
     'const status = pm.response.code;',
@@ -95,9 +96,15 @@ function makeItem(id, name, step, first = false) {
   return {name: `${id} | ${name}`, request: input, event};
 }
 
+export function casesForProfile(profile) {
+  if (profile === 'full') return cases;
+  if (profile === 'ci') return cases.filter(entry => entry.baseline);
+  if (profile === 'student-review') return reviewCases;
+  throw new Error(`Unknown collection profile ${profile}`);
+}
+
 export function makeCollection(profile = 'full', negative = false) {
-  if (!['full', 'ci'].includes(profile)) throw new Error(`Unknown collection profile ${profile}`);
-  const selected = profile === 'full' ? cases : cases.filter(entry => entry.baseline);
+  const selected = casesForProfile(profile);
   const groups = Object.entries(scope).map(([group, {title, fr, routes}]) => ({
     name: title,
     description: `${fr}\n${routes}`,
@@ -135,6 +142,8 @@ async function build() {
     ['hw06.postman_collection.json', makeCollection()],
     ['hw06.local.postman_environment.json', environment],
     ['cases.json', cases],
+    ['hw06.student-review.postman_collection.json', makeCollection('student-review')],
+    ['student-review.cases.json', reviewCases],
   ];
   await Promise.all(files.map(([name, file]) => writeFile(resolve(dir, name), JSON.stringify(file, null, 2) + '\n')));
   console.log(`Built ${cases.length} cases and the Postman collection in ${dir}`);

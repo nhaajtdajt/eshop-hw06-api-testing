@@ -1,11 +1,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { cases, BASE_URL } from './build.mjs';
+import { casesForProfile, BASE_URL } from './build.mjs';
 import { scope, STUDENT_ID, SUT_COMMIT } from './cases/shared.mjs';
 
 export function summarize(executions, profile) {
-  const selected = cases.filter(test => profile === 'full' || test.baseline);
-  return selected.map(test => {
+  return casesForProfile(profile).map(test => {
     const run = executions.filter(entry => entry.caseId === test.id);
     const assertions = run.flatMap(entry => entry.assertions);
     const executed = run.length === test.steps.length;

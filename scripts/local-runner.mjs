@@ -17,6 +17,16 @@ function* requests(folder) {
 }
 
 export function observations(caseId, method, data) {
+  if (caseId === 'A-ST-04' && Array.isArray(data)) return data.map(row => row.id);
+  if (['A-ST-02', 'A-ST-05'].includes(caseId) && method === 'GET' && data) {
+    const product = row => ({id: row.id, name: row.name, price: row.price, priceType: typeof row.price});
+    return Array.isArray(data)
+      ? data.filter(row => caseId !== 'A-ST-02' || [3, 4].includes(row.id)).map(product)
+      : Number.isInteger(data.id) ? product(data) : {};
+  }
+  if (['B-ST-01', 'B-ST-04'].includes(caseId) && method === 'GET' && Array.isArray(data)) {
+    return data.map(({id, quantity}) => ({id, quantity}));
+  }
   if (['A-22', 'A-34'].includes(caseId) && data) {
     const product = Array.isArray(data) ? data[0] : data;
     if (product) return {id: product.id, price: product.price, priceType: typeof product.price};

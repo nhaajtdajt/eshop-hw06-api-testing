@@ -16,7 +16,7 @@ Kiểm thử backend `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108
 
 Quy trình tạo bản nháp bằng AI đi từ xác định hợp đồng đến chia lớp đầu vào, xác lập trạng thái trước/sau, chọn phép kiểm tra truy cập phù hợp, và gắn assertion hợp đồng phản hồi. Mỗi ca có mã ổn định A-01 đến C-35. Sau khi chạy, đối chiếu ca fail với FR và tách phần chưa được đặc tả khỏi sai lệch có thể xác nhận.
 
-Bản AI Audit và Excel để riêng đánh giá đề xuất của AI với phán quyết của sinh viên. Các ví dụ cần rà soát gồm A-11 (tìm kiếm rỗng), B-04 (hậu điều kiện gộp dòng), C-13 (ẩn trường mật khẩu) và C-27 (mã lỗi khi ID không tồn tại). Sinh viên cần rà soát 105 ca, ghi lý do và chỉnh sửa, rồi tự đề xuất ít nhất 5 ca mỗi Pool.
+Sinh viên đã ghi phán quyết và lý do cho 105 ca AI, gồm 70 `VALID`, 33 `INCOMPLETE` và 2 `INVALID`. Excel lưu riêng phán quyết của sinh viên, 23 quyết định kỹ thuật khi đặc tả còn thiếu, và kết quả phiên bản bổ sung. Mười phiên bản ca bổ sung đã được chỉnh với AI và đang chờ sinh viên xác nhận nội dung cuối.
 
 | Pool | Phân hoạch và biên | Trạng thái | Kiểm tra truy cập | Schema |
 |---|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ Bản AI Audit và Excel để riêng đánh giá đề xuất của AI với ph
 | B | 19 | 8 | 5 | 3 |
 | C | 10 | 9 | 5 | 11 |
 
-Trong sheet **AI Review**, cột Newman ghi kết quả thực thi và cột Ghi chú đối chiếu đánh dấu 23 ca fail cần chốt oracle. Hai cột này cung cấp bằng chứng để sinh viên tự chọn verdict theo chất lượng ca kiểm thử.
+Sheet **Oracle Decisions** ghi cách xử lý 23 ca. A-24–29 kiểm tra phản hồi không chứa bản ghi sản phẩm. C-27–32 so sánh toàn bộ tập ID người dùng trước và sau thao tác hợp lệ của admin. Với hai nhóm này, ghi mã HTTP thực tế và kiểm tra phản hồi được xử lý; API không ấn định riêng mã 4xx. B-23–33 giữ kết quả ở dạng quan sát vì đặc tả chưa định nghĩa đầy đủ việc từ chối body và trạng thái giỏ trong từng trường hợp.
 
 ### Quy tắc xác định kết quả mong đợi
 
@@ -53,9 +53,12 @@ Newman 6.2.1 thực thi collection Postman qua TCP tại `http://localhost:3000`
 
 ## 4. Sai lệch có bằng chứng
 
+Lượt Newman `student-review` kiểm tra 27 ca tại cùng commit. Có 12/12 ca đối chiếu A/C pass và 11/15 ca bổ sung pass. Cả 103 request mang MSSV. Khi dùng kết quả mới nhất cho từng ca đã đối chiếu, bảng tổng hợp 120 ca có 94 pass, 15 fail và 11 quan sát. Hai lượt thực thi gốc và đối chiếu được lưu riêng. [Newman đối chiếu](../evidence/student-recheck/report.html)
+
 - **HW06-01 · A-22, A-34.** Giá của cùng sản phẩm ID 2 là số ở danh sách và chuỗi ở chi tiết.
 - **HW06-02 · B-04, B-35.** Thêm cùng sản phẩm tạo hai dòng. FR-07 yêu cầu giữ một dòng và cộng dồn số lượng.
 - **HW06-03 · B-16–22.** Cart chấp nhận số lượng ngoài miền hợp lệ. B-16 xác minh giá trị 0 vẫn xuất hiện khi đọc giỏ.
+- **HW06-04 · B-ST-01.** Checkout thành công, trả ID đơn nhưng giỏ còn hàng. Ảnh và báo cáo Newman đã có. GitHub Issue đang chờ xác nhận đăng.
 
 Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với kết quả Newman và ảnh chụp trang issue. 34 ca fail bao gồm cả ca có oracle cần xác nhận, nên tổng số sai lệch chức năng đã được xác minh là 3. [GitHub Issues](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues)
 
@@ -65,4 +68,4 @@ Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trư�
 
 ## Phụ lục AI
 
-Khai báo dùng ChatGPT/Codex cho nghiên cứu đề, bản nháp test, mã sinh collection, mã runner, tổng hợp kết quả và soạn tài liệu. Xem [AI Audit](ai-audit-draft.md) và [AI Critique](ai-critique-draft.md). Excel có sheet để ghi phán quyết và phần ca do sinh viên tự thiết kế. Sơ đồ bộ sinh test cần được sinh viên tự vẽ dựa trên quyết định thiết kế của mình.
+Khai báo dùng ChatGPT/Codex cho nghiên cứu đề, bản nháp test, mã sinh collection, mã runner, tổng hợp kết quả, soạn tài liệu và hỗ trợ chỉnh phiên bản của 10 ca bổ sung. Workbook ghi nguồn của từng phiên bản. [AI Audit](ai-audit-draft.md) · [AI Critique](ai-critique-draft.md) · [Sơ đồ và pseudocode](generator-pseudocode.md)

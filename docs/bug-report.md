@@ -32,7 +32,13 @@ Chạy B-16 với giỏ trống và số lượng 0. Kỳ vọng API từ chối
 
 [GitHub Issue #3](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/3) · [Ảnh trang issue](../evidence/github/issue-HW06-03.png) · [Kết quả B-16](../evidence/newman-full/report.html#B-16)
 
-## Quan sát cần thống nhất hợp đồng
+## HW06-04 · Giỏ vẫn còn hàng sau checkout thành công
+
+**Pool B · FR-08 · Ca B-ST-01.** Với một giỏ của tài khoản fixture có một món, checkout trả HTTP 200 và có ID đơn. Lượt `GET /api/cart` tiếp theo vẫn trả sản phẩm ID 1, số lượng 1. FR-08 yêu cầu giỏ được xóa sau thanh toán thành công. Bằng chứng nội bộ đã có, GitHub Issue chờ xác nhận đăng.
+
+[Kết quả B-ST-01](../evidence/student-recheck/report.html#B-ST-01) · [Ảnh kết quả Newman](../evidence/screenshots/HW06-04-newman.png)
+
+## Quan sát về hợp đồng phản hồi lỗi
 
 - Detail sản phẩm trả HTTP 200 cho các ID không trỏ đến sản phẩm ở A-24–29. Xác nhận hợp đồng cho tài nguyên vắng trước khi chốt bug.
 - Xóa tài khoản trả HTTP 200 ở C-27–32, kể cả ID sai miền hoặc không tồn tại. C-33 xác minh danh sách không đổi. Xác nhận quy tắc mã lỗi và idempotency trước khi chốt bug.

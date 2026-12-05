@@ -22,4 +22,4 @@ Nhật ký riêng của hồ sơ giữ nguyên văn các prompt và đầu ra. T
 - **B-04 · INCOMPLETE.** HTTP 200 chưa chứng minh giỏ gộp dòng. Bổ sung GET và so sánh số dòng, số lượng đã cộng.
 - **C-13 · INVALID.** Cho phép trường mật khẩu nếu đã băm trái FR-19. Assertion sửa thành loại trừ trường chứa mật khẩu hoặc thông tin khôi phục.
 
-Workbook sheet **AI Review** giữ một dòng mỗi ca với cột phán quyết của AI, lý do, cách chỉnh và cột riêng cho sinh viên. Cột sinh viên đang để trống. Bằng chứng chạy được tạo bởi chương trình kiểm thử đi qua backend EShop. Dữ liệu trong báo cáo loại bỏ token và mật khẩu của fixture.
+Workbook sheet **AI Review** lưu 105 phán quyết của sinh viên cùng lý do và cách chỉnh. Tổng gồm 70 `VALID`, 33 `INCOMPLETE` và 2 `INVALID`. **Oracle Decisions** ghi cách xử lý 23 kỳ vọng còn thiếu căn cứ. **Student Extensions** ghi rõ nguồn của phiên bản đã chạy, trong đó 10 phiên bản chỉnh cùng AI chờ sinh viên xác nhận. Bằng chứng chạy được tạo bởi chương trình kiểm thử đi qua backend EShop và loại bỏ token, mật khẩu fixture.

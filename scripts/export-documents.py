@@ -207,7 +207,7 @@ def render_pdfs(output):
                 story.append(Paragraph(formatted(raw), styles["text"]))
         flush_table()
         for title, filename in screenshots:
-            picture = ROOT / "evidence" / "github" / filename
+            picture = ROOT / "evidence" / filename
             story.extend([PageBreak(), Paragraph(title, styles["heading"]),
                           Image(str(picture), width=A4[0] - 104, height=480, kind="proportional")])
         doc = SimpleDocTemplate(str(output / name), pagesize=A4, topMargin=43, leftMargin=46,
@@ -216,10 +216,11 @@ def render_pdfs(output):
         doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
     screenshots = {
-        "CI-CD.pdf": [("GitHub Actions · ci-pass · 28/28 pass", "actions-ci-pass.png"),
-                      ("GitHub Actions · ci-fail · A-01 fail", "actions-ci-fail.png")],
-        "Bug-Report.pdf": [(f"GitHub Issue #{number} · HW06-0{number}", f"issue-HW06-0{number}.png")
-                           for number in range(1, 4)],
+        "CI-CD.pdf": [("GitHub Actions · ci-pass · 28/28 pass", "github/actions-ci-pass.png"),
+                      ("GitHub Actions · ci-fail · A-01 fail", "github/actions-ci-fail.png")],
+        "Bug-Report.pdf": [(f"GitHub Issue #{number} · HW06-0{number}", f"github/issue-HW06-0{number}.png")
+                           for number in range(1, 4)]
+                          + [("Newman · HW06-04 checkout", "screenshots/HW06-04-newman.png")],
     }
     for markdown, pdf in (("report.md", "Report.pdf"), ("cicd.md", "CI-CD.pdf"),
                           ("bug-report.md", "Bug-Report.pdf"), ("ai-audit-draft.md", "AI-Audit.pdf"),
