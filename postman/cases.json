@@ -1,0 +1,4686 @@
+[
+  {
+    "id": "A-01",
+    "group": "A",
+    "title": "List products without a search parameter",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "All five fixture IDs",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1,2,3,4,5\""
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "List products without a search parameter",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-02",
+    "group": "A",
+    "title": "Exact full-name search",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "iPhone 15 Pro Max"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 1",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1\""
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Exact full-name search",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-03",
+    "group": "A",
+    "title": "Search by a prefix",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Samsung"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 2",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"2\""
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Search by a prefix",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-04",
+    "group": "A",
+    "title": "Search by a substring inside the name",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Book Pro"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 3",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"3\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Search by a substring inside the name",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-05",
+    "group": "A",
+    "title": "Search with different ASCII letter case",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "iphone"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 1",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Assert case-insensitive search for every locale.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-05 does not define Unicode case folding.",
+      "change": "Check the declared ASCII behavior for the pinned SQLite fixture only."
+    }
+  },
+  {
+    "id": "A-06",
+    "group": "A",
+    "title": "Accented Vietnamese search text",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Bàn phím"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 5",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"5\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Accented Vietnamese search text",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-07",
+    "group": "A",
+    "title": "Term with spaces and a digit",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Pro 2"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 4",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"4\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Term with spaces and a digit",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-08",
+    "group": "A",
+    "title": "Search term has multiple matches",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Pro"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 1, 3, 4",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1,3,4\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Search term has multiple matches",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-09",
+    "group": "A",
+    "title": "Unknown term returns no rows",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06_No_Match_23120231"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Empty product array",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Unknown term returns no rows",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-10",
+    "group": "A",
+    "title": "Search with exactly one character",
+    "dimension": "Boundary",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Q"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 5",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"5\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Search with exactly one character",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-11",
+    "group": "A",
+    "title": "An empty search behaves as no filter",
+    "dimension": "Boundary",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            ""
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "All five fixture IDs",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1,2,3,4,5\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Treat an empty optional search as an invalid request.",
+      "verdict": "INVALID",
+      "reason": "The query is optional and the specification says nothing about rejecting blank values.",
+      "change": "Check the declared compatibility oracle that an empty term leaves the collection unfiltered."
+    }
+  },
+  {
+    "id": "A-12",
+    "group": "A",
+    "title": "A long unmatched search remains a valid empty collection",
+    "dimension": "Boundary",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "AbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProduct"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Empty product array",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "A long unmatched search remains a valid empty collection",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-13",
+    "group": "A",
+    "title": "Numeric characters are matched as text",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "24"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 2",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"2\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Numeric characters are matched as text",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-14",
+    "group": "A",
+    "title": "Category text alone does not select products by category",
+    "dimension": "Domain",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Phụ kiện"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Empty product array",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Category text alone does not select products by category",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-15",
+    "group": "A",
+    "title": "List returns a consistent product schema for each fixture",
+    "dimension": "Schema",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "All rows have the product JSON schema",
+            "expression": "Array.isArray(json) && json.every(value => isObject(value) && exactKeys(value, [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"])\n  && Number.isInteger(value.id) && value.id > 0 && typeof value.name === \"string\"\n  && typeof value.price === \"number\" && Number.isFinite(value.price) && value.price > 0\n  && typeof value.description === \"string\" && typeof value.imageUrl === \"string\"\n  && Number.isInteger(value.category_id))"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "List returns a consistent product schema for each fixture",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-16",
+    "group": "A",
+    "title": "Empty search result is an empty JSON array",
+    "dimension": "Schema",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "no-schema-match-2026"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Exactly []",
+            "expression": "JSON.stringify(json) === \"[]\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Empty search result is an empty JSON array",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-17",
+    "group": "A",
+    "title": "Catalog is readable without a login",
+    "dimension": "Access",
+    "reference": "FR-05; API §3.1; public catalog",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "iPhone"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 1",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"1\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Catalog is readable without a login",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-18",
+    "group": "A",
+    "title": "Perform two searches without carrying over the first filter",
+    "dimension": "State",
+    "reference": "FR-05; API §3.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Galax"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 2",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"2\""
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "AirPods"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 4",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"4\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Perform two searches without carrying over the first filter",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-19",
+    "group": "A",
+    "title": "Detail of the smallest existing positive ID",
+    "dimension": "Boundary",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON object",
+            "expression": "isObject(json)"
+          },
+          {
+            "label": "Expected fixture id",
+            "expression": "isObject(json) && json[\"id\"] === 1"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Detail of the smallest existing positive ID",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-20",
+    "group": "A",
+    "title": "Detail of the highest seeded ID",
+    "dimension": "Boundary",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/5",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Expected fixture id",
+            "expression": "isObject(json) && json[\"id\"] === 5"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Detail of the highest seeded ID",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-21",
+    "group": "A",
+    "title": "Detail retains the fixture name",
+    "dimension": "Domain",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/3",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Expected fixture name",
+            "expression": "isObject(json) && json[\"name\"] === \"MacBook Pro M3\""
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Detail retains the fixture name",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-22",
+    "group": "A",
+    "title": "Even-ID product price remains numeric",
+    "dimension": "Schema",
+    "reference": "FR-06; API §3.2; numeric product price in §3.3",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/2",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Expected fixture price",
+            "expression": "isObject(json) && json[\"price\"] === 28000000"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-01",
+    "review": {
+      "original": "Even-ID product price remains numeric",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-23",
+    "group": "A",
+    "title": "Odd-ID detail has the full product schema",
+    "dimension": "Schema",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Detail has the product JSON schema",
+            "expression": "((value) => isObject(value) && exactKeys(value, [\"id\", \"name\", \"price\", \"description\", \"imageUrl\", \"category_id\"])\n  && Number.isInteger(value.id) && value.id > 0 && typeof value.name === \"string\"\n  && typeof value.price === \"number\" && Number.isFinite(value.price) && value.price > 0\n  && typeof value.description === \"string\" && typeof value.imageUrl === \"string\"\n  && Number.isInteger(value.category_id))(json)"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Odd-ID detail has the full product schema",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-24",
+    "group": "A",
+    "title": "A missing positive ID is reported as a failure",
+    "dimension": "Domain",
+    "reference": "FR-06; API §3.2; proposed missing-resource HTTP oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/900001",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Require the exact undocumented 404 status for a missing product ID.",
+      "verdict": "INCOMPLETE",
+      "reason": "The endpoint has no error-status table.",
+      "change": "Declare a client-error contract assumption and record an HTTP 200 empty object separately."
+    }
+  },
+  {
+    "id": "A-25",
+    "group": "A",
+    "title": "Product ID zero is outside the seeded positive domain",
+    "dimension": "Boundary",
+    "reference": "API §3.2; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/0",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Product ID zero is outside the seeded positive domain",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-26",
+    "group": "A",
+    "title": "Negative product ID cannot resolve to a product",
+    "dimension": "Domain",
+    "reference": "API §3.2; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/-1",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Negative product ID cannot resolve to a product",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-27",
+    "group": "A",
+    "title": "Fractional product ID cannot resolve to a product",
+    "dimension": "Domain",
+    "reference": "API §3.2; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1.25",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Fractional product ID cannot resolve to a product",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-28",
+    "group": "A",
+    "title": "Alphabetic product ID cannot resolve to a product",
+    "dimension": "Domain",
+    "reference": "API §3.2; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/catalog",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Alphabetic product ID cannot resolve to a product",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-29",
+    "group": "A",
+    "title": "Very large numeric ID is handled as a missing resource",
+    "dimension": "Boundary",
+    "reference": "API §3.2; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/999999999999999999999",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Very large numeric ID is handled as a missing resource",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-30",
+    "group": "A",
+    "title": "Product detail includes the display description",
+    "dimension": "Schema",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Nonempty description string",
+            "expression": "typeof json?.description === \"string\" && json.description.length > 0"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Product detail includes the display description",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-31",
+    "group": "A",
+    "title": "Product detail includes an HTTP(S) image URL",
+    "dimension": "Schema",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "HTTP(S) image URL",
+            "expression": "typeof json?.imageUrl === \"string\" && /^https?:\\/\\//.test(json.imageUrl)"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Product detail includes an HTTP(S) image URL",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-32",
+    "group": "A",
+    "title": "Detail identifies the fixture category",
+    "dimension": "Schema",
+    "reference": "FR-06; API §3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Expected fixture category_id",
+            "expression": "isObject(json) && json[\"category_id\"] === 1"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Detail identifies the fixture category",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-33",
+    "group": "A",
+    "title": "Search reflects creation, rename, and removal of one fixture",
+    "dimension": "State",
+    "reference": "FR-05; API §3.1; §3.3 for fixture setup and cleanup",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06 Fixture Atlas"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Empty product array",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/products",
+        "account": "admin",
+        "body": {
+          "name": "HW06 Fixture Atlas",
+          "price": 125000,
+          "description": "Isolated catalog fixture",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Disposable product ID is present",
+            "expression": "Number.isInteger(json?.id) && json.id > 5"
+          }
+        ],
+        "capture": {
+          "key": "temporaryProduct",
+          "expression": "json.id"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06 Fixture Atlas"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Created product is searchable",
+            "expression": "json.length === 1 && json[0].id === Number(read(\"temporaryProduct\"))"
+          }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/products/{{temporaryProduct}}",
+        "account": "admin",
+        "body": {
+          "name": "HW06 Fixture Voyager",
+          "price": 125000,
+          "description": "Isolated catalog fixture",
+          "imageUrl": "",
+          "category_id": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06 Fixture Atlas"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Previous name no longer matches",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06 Fixture Voyager"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Renamed product retains ID",
+            "expression": "json.length === 1 && json[0].id === Number(read(\"temporaryProduct\"))"
+          }
+        ]
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/products/{{temporaryProduct}}",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "HW06 Fixture Voyager"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Removed product no longer matches",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Search reflects creation, rename, and removal of one fixture",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-34",
+    "group": "A",
+    "title": "List and detail have the same product price type and value",
+    "dimension": "Schema",
+    "reference": "FR-05, FR-06; API §3.1–3.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "query": [
+          [
+            "search",
+            "Samsung Galaxy S24 Ultra"
+          ]
+        ],
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Matching IDs = 2",
+            "expression": "Array.isArray(json) && json.map(row => row.id).sort((a, b) => a - b).join(\",\") === \"2\""
+          }
+        ],
+        "capture": {
+          "key": "catalogPrice",
+          "expression": "json[0].price"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/2",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Price equals list value without type coercion",
+            "expression": "JSON.stringify(json?.price) === read(\"catalogPrice\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-01",
+    "review": {
+      "original": "List and detail have the same product price type and value",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "A-35",
+    "group": "A",
+    "title": "Unauthenticated detail is publicly readable with the same price",
+    "dimension": "Access",
+    "reference": "FR-06; API §3.2; public catalog",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/1",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "Expected fixture price",
+            "expression": "isObject(json) && json[\"price\"] === 30000000"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Unauthenticated detail is publicly readable with the same price",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-01",
+    "group": "B",
+    "title": "A freshly created customer sees an empty cart",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 0 row(s)",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "A freshly created customer sees an empty cart",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-02",
+    "group": "B",
+    "title": "Posting a seeded product at the minimum valid quantity succeeds",
+    "dimension": "Boundary",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Posting a seeded product at the minimum valid quantity succeeds",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-03",
+    "group": "B",
+    "title": "A successful add persists an exact cart row",
+    "dimension": "Schema",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 1 row(s)",
+            "expression": "Array.isArray(json) && json.length === 1"
+          },
+          {
+            "label": "Expected item values and types",
+            "expression": "Array.isArray(json) && json.some(row => exactKeys(row, [\"id\", \"name\", \"price\", \"quantity\"])\n  && row.id === 1 && row.name === \"iPhone 15 Pro Max\"\n  && row.price === 30000000 && row.quantity === 1)"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "A successful add persists an exact cart row",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-04",
+    "group": "B",
+    "title": "Adding the same product merges rows and sums quantity",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 2
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 1 row(s)",
+            "expression": "Array.isArray(json) && json.length === 1"
+          },
+          {
+            "label": "Product 1 appears in 1 row(s) with quantity 3",
+            "expression": "Array.isArray(json) && json.filter(row => row.id === 1).length === 1\n  && json.find(row => row.id === 1)?.quantity === 3"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-02",
+    "review": {
+      "original": "An OK status after adding the same product demonstrates the merge.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-07 specifies the post-operation cart state; a status-only assertion misses duplicate rows.",
+      "change": "Read the cart and assert one row with the summed quantity."
+    }
+  },
+  {
+    "id": "B-05",
+    "group": "B",
+    "title": "A different product is visible as its own cart item",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "body": {
+          "id": 3,
+          "name": "MacBook Pro M3",
+          "price": 45000000,
+          "quantity": 2
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Expected item values and types",
+            "expression": "Array.isArray(json) && json.some(row => exactKeys(row, [\"id\", \"name\", \"price\", \"quantity\"])\n  && row.id === 3 && row.name === \"MacBook Pro M3\"\n  && row.price === 45000000 && row.quantity === 2)"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "A different product is visible as its own cart item",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-06",
+    "group": "B",
+    "title": "The first product remains visible when a different product is added",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Different IDs both present",
+            "expression": "Array.isArray(json) && [1, 3].every(id => json.some(row => row.id === id))"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "The first product remains visible when a different product is added",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-07",
+    "group": "B",
+    "title": "Cart owner can perform repeated reads without mutation",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "cartPrior",
+          "expression": "json"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Identical snapshot",
+            "expression": "JSON.stringify(json) === read(\"cartPrior\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Cart owner can perform repeated reads without mutation",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-08",
+    "group": "B",
+    "title": "A second valid customer has a separate empty cart",
+    "dimension": "Access",
+    "reference": "FR-07; API §4; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 0 row(s)",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "A second valid customer has a separate empty cart",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-09",
+    "group": "B",
+    "title": "Second customer adding their first product does not change the first cart",
+    "dimension": "State",
+    "reference": "FR-07; API §4; own-account isolation",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "cartPrior",
+          "expression": "json"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "body": {
+          "id": 3,
+          "name": "MacBook Pro M3",
+          "price": 45000000,
+          "quantity": 2
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_main",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "First customer snapshot unchanged",
+            "expression": "JSON.stringify(json) === read(\"cartPrior\")"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 1 row(s)",
+            "expression": "Array.isArray(json) && json.length === 1"
+          },
+          {
+            "label": "Expected item values and types",
+            "expression": "Array.isArray(json) && json.some(row => exactKeys(row, [\"id\", \"name\", \"price\", \"quantity\"])\n  && row.id === 3 && row.name === \"MacBook Pro M3\"\n  && row.price === 45000000 && row.quantity === 2)"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Second customer adding their first product does not change the first cart",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-10",
+    "group": "B",
+    "title": "Cart GET rejects a missing Authorization header",
+    "dimension": "Access",
+    "reference": "API §4; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Cart GET rejects a missing Authorization header",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-11",
+    "group": "B",
+    "title": "Cart POST rejects a missing Authorization header",
+    "dimension": "Access",
+    "reference": "API §4; SEC-02",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Cart POST rejects a missing Authorization header",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-12",
+    "group": "B",
+    "title": "Cart GET rejects a syntactically invalid bearer credential",
+    "dimension": "Access",
+    "reference": "API §4; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "invalid",
+        "checks": [
+          {
+            "label": "Authentication is refused",
+            "expression": "status === 401 || status === 403"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Cart GET rejects a syntactically invalid bearer credential",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-13",
+    "group": "B",
+    "title": "Cart POST rejects a syntactically invalid bearer credential",
+    "dimension": "Access",
+    "reference": "API §4; SEC-02",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "Authentication is refused",
+            "expression": "status === 401 || status === 403"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Cart POST rejects a syntactically invalid bearer credential",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-14",
+    "group": "B",
+    "title": "Add acknowledgement matches the message-only schema",
+    "dimension": "Schema",
+    "reference": "API §4.2; observed acknowledgement shape",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_repeat",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          },
+          {
+            "label": "Message only",
+            "expression": "exactKeys(json, [\"message\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Add acknowledgement matches the message-only schema",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-15",
+    "group": "B",
+    "title": "Cart rows expose numeric price and integer quantity",
+    "dimension": "Schema",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Numeric fields",
+            "expression": "json.length === 1 && Number.isFinite(json[0].price) && Number.isInteger(json[0].quantity)"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Cart rows expose numeric price and integer quantity",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-16",
+    "group": "B",
+    "title": "Quantity 0 is rejected and does not enter the cart",
+    "dimension": "Boundary",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 0
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 0 row(s)",
+            "expression": "Array.isArray(json) && json.length === 0"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-17",
+    "group": "B",
+    "title": "A negative quantity is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": -1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-18",
+    "group": "B",
+    "title": "A fractional quantity is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1.5
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-19",
+    "group": "B",
+    "title": "A nonnumeric quantity string is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": "two"
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-20",
+    "group": "B",
+    "title": "A null quantity is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": null
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-21",
+    "group": "B",
+    "title": "A missing quantity is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-22",
+    "group": "B",
+    "title": "A boolean quantity is rejected",
+    "dimension": "Domain",
+    "reference": "FR-06 positive integer; API §4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": true
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-03",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "FR-06 specifies a positive integer quantity but the API does not prescribe an error status or body.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-23",
+    "group": "B",
+    "title": "A missing product ID is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-24",
+    "group": "B",
+    "title": "Product ID 0 is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 0,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-25",
+    "group": "B",
+    "title": "A nonnumeric product ID is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": "product",
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-26",
+    "group": "B",
+    "title": "An empty product name is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-27",
+    "group": "B",
+    "title": "A non-text product name is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": 123,
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-28",
+    "group": "B",
+    "title": "A missing product name is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-29",
+    "group": "B",
+    "title": "A nonnumeric price is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": "thirty",
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-30",
+    "group": "B",
+    "title": "A null price is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": null,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-31",
+    "group": "B",
+    "title": "A missing price is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-32",
+    "group": "B",
+    "title": "An empty JSON object is rejected",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": {},
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-33",
+    "group": "B",
+    "title": "An array is rejected in place of the item object",
+    "dimension": "Domain",
+    "reference": "API §4.2; proposed input validation",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_invalid",
+        "body": [
+          {
+            "id": 1,
+            "name": "iPhone 15 Pro Max",
+            "price": 30000000,
+            "quantity": 1
+          }
+        ],
+        "checks": [
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Expect HTTP 400 and an exact error message for an invalid cart input.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API example gives the field shape but does not define a rejection status or detailed validation rule.",
+      "change": "Treat client error as a declared validation oracle and keep any unspecified rule provisional."
+    }
+  },
+  {
+    "id": "B-34",
+    "group": "B",
+    "title": "Rejected write without authentication does not change another customer’s cart",
+    "dimension": "State",
+    "reference": "FR-07; API §4; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "cartPrior",
+          "expression": "json"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_other",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Authorized snapshot unchanged",
+            "expression": "JSON.stringify(json) === read(\"cartPrior\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Rejected write without authentication does not change another customer’s cart",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "B-35",
+    "group": "B",
+    "title": "A second addition merges correctly for an independent account",
+    "dimension": "State",
+    "reference": "FR-07; API §4.1–4.2",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "account": "cart_repeat",
+        "body": {
+          "id": 1,
+          "name": "iPhone 15 Pro Max",
+          "price": 30000000,
+          "quantity": 1
+        },
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/cart",
+        "account": "cart_repeat",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Cart contains 1 row(s)",
+            "expression": "Array.isArray(json) && json.length === 1"
+          },
+          {
+            "label": "Product 1 appears in 1 row(s) with quantity 2",
+            "expression": "Array.isArray(json) && json.filter(row => row.id === 1).length === 1\n  && json.find(row => row.id === 1)?.quantity === 2"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "HW06-02",
+    "review": {
+      "original": "A second addition merges correctly for an independent account",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-01",
+    "group": "C",
+    "title": "Admin can list users",
+    "dimension": "Domain",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Admin can list users",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-02",
+    "group": "C",
+    "title": "Default admin is represented in its own list",
+    "dimension": "Domain",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Seed admin identity",
+            "expression": "json.some(row => row.id === 1 && row.role === \"admin\")"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Default admin is represented in its own list",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-03",
+    "group": "C",
+    "title": "Default non-admin seed appears in the authorized list",
+    "dimension": "Domain",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Seed customer identity",
+            "expression": "json.some(row => row.id === 2 && row.role === \"user\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Default non-admin seed appears in the authorized list",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-04",
+    "group": "C",
+    "title": "Admin list includes both newly registered test targets",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Fixture ID id_delete_a is present",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_a\"))) === true"
+          },
+          {
+            "label": "Fixture ID id_delete_b is present",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_b\"))) === true"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Admin list includes both newly registered test targets",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-05",
+    "group": "C",
+    "title": "User IDs are finite positive integers",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Integer row ID",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => Number.isInteger(row.id) && row.id > 0)"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "User IDs are finite positive integers",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-06",
+    "group": "C",
+    "title": "Identities occur only once in the list",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Unique IDs",
+            "expression": "new Set(json.map(row => row.id)).size === json.length"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Identities occur only once in the list",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-07",
+    "group": "C",
+    "title": "User role is in the supported fixture domain",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Expected role enum",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => [\"admin\", \"user\"].includes(row.role))"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "User role is in the supported fixture domain",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-08",
+    "group": "C",
+    "title": "User identity names are strings",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Name is string",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => typeof row.name === \"string\" && row.name.length > 0)"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "User identity names are strings",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-09",
+    "group": "C",
+    "title": "User identity emails are strings",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Email is string",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => typeof row.email === \"string\" && row.email.includes(\"@\"))"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "User identity emails are strings",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-10",
+    "group": "C",
+    "title": "Failed-login attempt counter is a nonnegative integer",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Counter type and range",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => Number.isInteger(row.login_attempts) && row.login_attempts >= 0)"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Failed-login attempt counter is a nonnegative integer",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-11",
+    "group": "C",
+    "title": "Unlock timestamp supports null and timestamp shape",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Nullable timestamp",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => row.locked_until === null || (typeof row.locked_until === \"string\" && !Number.isNaN(Date.parse(row.locked_until))))"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Unlock timestamp supports null and timestamp shape",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-12",
+    "group": "C",
+    "title": "Shipping address supports null and text in authorized schema",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Nullable shipping address",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => row.shipping_address === null || typeof row.shipping_address === \"string\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Shipping address supports null and text in authorized schema",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-13",
+    "group": "C",
+    "title": "No passwords or recovery secrets in the admin list",
+    "dimension": "Access",
+    "reference": "FR-19; SEC-01; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "No account credential field",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => !hasKeys(row, [\"password\", \"password_hash\", \"reset_token\", \"resetToken\", \"token\"]))"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Password is allowed in the admin list as long as it is hashed.",
+      "verdict": "INVALID",
+      "reason": "FR-19 prohibits password exposure. SEC-01 governs storage separately.",
+      "change": "Reject any password field, including a hash, and exclude recovery secrets."
+    }
+  },
+  {
+    "id": "C-14",
+    "group": "C",
+    "title": "Known admin-user response schema is exact",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Declared response fields",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => exactKeys(row, [\"id\", \"name\", \"email\", \"role\", \"login_attempts\", \"locked_until\", \"shipping_address\"]))"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "The API specification enumerates every property in admin-users rows.",
+      "verdict": "INCOMPLETE",
+      "reason": "The API spec lists the route and role but omits the complete response shape.",
+      "change": "Declare the baseline field set for the pinned implementation and check FR-19 independently."
+    }
+  },
+  {
+    "id": "C-15",
+    "group": "C",
+    "title": "List refuses requests without a bearer credential",
+    "dimension": "Access",
+    "reference": "API §6; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "List refuses requests without a bearer credential",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-16",
+    "group": "C",
+    "title": "List refuses a syntactically invalid bearer credential",
+    "dimension": "Access",
+    "reference": "API §6; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "invalid",
+        "checks": [
+          {
+            "label": "Authentication is refused",
+            "expression": "status === 401 || status === 403"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "List refuses a syntactically invalid bearer credential",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-17",
+    "group": "C",
+    "title": "Two list reads have the same set of identities",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "adminIDs",
+          "expression": "json.map(row => row.id).sort((a, b) => a-b)"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "ID set preserved",
+            "expression": "JSON.stringify(json.map(row => row.id).sort((a,b) => a-b)) === read(\"adminIDs\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Two list reads have the same set of identities",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-18",
+    "group": "C",
+    "title": "Delete refuses missing credentials for an unused ID",
+    "dimension": "Access",
+    "reference": "API §6; SEC-02",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/900231",
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Delete refuses missing credentials for an unused ID",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-19",
+    "group": "C",
+    "title": "Delete refuses a syntactically invalid bearer credential",
+    "dimension": "Access",
+    "reference": "API §6; SEC-02",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/900231",
+        "account": "invalid",
+        "checks": [
+          {
+            "label": "Authentication is refused",
+            "expression": "status === 401 || status === 403"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Delete refuses a syntactically invalid bearer credential",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-20",
+    "group": "C",
+    "title": "Admin can delete a disposable customer account",
+    "dimension": "Domain",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/{{id_delete_a}}",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Admin can delete a disposable customer account",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-21",
+    "group": "C",
+    "title": "The deleted customer disappears from the list",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Fixture ID id_delete_a is absent",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_a\"))) === false"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "The deleted customer disappears from the list",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-22",
+    "group": "C",
+    "title": "Targeted delete preserves the second customer",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Fixture ID id_delete_b is present",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_b\"))) === true"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Targeted delete preserves the second customer",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-23",
+    "group": "C",
+    "title": "Deleted user can no longer start a new login",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1; postcondition via FR-02",
+    "steps": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "body": {
+          "email": "{{email_delete_a}}",
+          "password": "{{fixture_password}}"
+        },
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Deleted user can no longer start a new login",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-24",
+    "group": "C",
+    "title": "Repeat delete keeps the deleted identity absent",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/{{id_delete_a}}",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Idempotent response or not found",
+            "expression": "status === 200 || status === 204 || status === 404"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Fixture ID id_delete_a is absent",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_a\"))) === false"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Repeat delete keeps the deleted identity absent",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-25",
+    "group": "C",
+    "title": "Admin delete of the second target has a message-only schema",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/{{id_delete_b}}",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "Nonempty message string",
+            "expression": "isObject(json) && typeof json.message === \"string\" && json.message.length > 0"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          },
+          {
+            "label": "Exactly a message field",
+            "expression": "exactKeys(json, [\"message\"])"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Admin delete of the second target has a message-only schema",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-26",
+    "group": "C",
+    "title": "Both disposed targets are absent and seeded admin is present",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Fixture ID id_delete_a is absent",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_a\"))) === false"
+          },
+          {
+            "label": "Fixture ID id_delete_b is absent",
+            "expression": "Array.isArray(json) && json.some(row => row.id === Number(read(\"id_delete_b\"))) === false"
+          },
+          {
+            "label": "Seed admin retained",
+            "expression": "json.some(row => row.id === 1 && row.role === \"admin\")"
+          }
+        ]
+      }
+    ],
+    "baseline": true,
+    "defect": "",
+    "review": {
+      "original": "Both disposed targets are absent and seeded admin is present",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-27",
+    "group": "C",
+    "title": "A nonexistent positive deletion ID receives a client error",
+    "dimension": "Domain",
+    "reference": "API §6.1; proposed missing-resource oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/900231",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "The API specification mandates HTTP 404 for every nonexistent or malformed deletion ID.",
+      "verdict": "INCOMPLETE",
+      "reason": "No malformed or missing-ID status is specified and repeat delete may be idempotent.",
+      "change": "Use a provisional 4xx oracle for the stated partition, with no defect classification based on status alone."
+    }
+  },
+  {
+    "id": "C-28",
+    "group": "C",
+    "title": "Zero is outside the deletion ID domain",
+    "dimension": "Boundary",
+    "reference": "API §6.1; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/0",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Zero is outside the deletion ID domain",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-29",
+    "group": "C",
+    "title": "A negative deletion ID is rejected",
+    "dimension": "Domain",
+    "reference": "API §6.1; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/-1",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "A negative deletion ID is rejected",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-30",
+    "group": "C",
+    "title": "A fractional deletion ID is rejected",
+    "dimension": "Domain",
+    "reference": "API §6.1; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/1.25",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "A fractional deletion ID is rejected",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-31",
+    "group": "C",
+    "title": "An alphabetic deletion ID is rejected",
+    "dimension": "Domain",
+    "reference": "API §6.1; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/missing-user",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "An alphabetic deletion ID is rejected",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-32",
+    "group": "C",
+    "title": "A deletion ID larger than the fixture key range is safe",
+    "dimension": "Boundary",
+    "reference": "API §6.1; proposed ID error oracle",
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/999999999999999999999",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "HTTP client error (4xx)",
+            "expression": "status >= 400 && status < 500"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "A deletion ID larger than the fixture key range is safe",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-33",
+    "group": "C",
+    "title": "A malformed deletion ID does not remove existing accounts",
+    "dimension": "State",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "adminIDs",
+          "expression": "json.map(row => row.id).sort((a, b) => a-b)"
+        }
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/missing-user",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No server error",
+            "expression": "status < 500"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "ID set preserved",
+            "expression": "JSON.stringify(json.map(row => row.id).sort((a,b) => a-b)) === read(\"adminIDs\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "A malformed deletion ID does not remove existing accounts",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-34",
+    "group": "C",
+    "title": "Unauthorized delete leaves the authorized list unchanged",
+    "dimension": "State",
+    "reference": "API §6; SEC-02",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          }
+        ],
+        "capture": {
+          "key": "adminIDs",
+          "expression": "json.map(row => row.id).sort((a, b) => a-b)"
+        }
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/admin/users/900231",
+        "checks": [
+          {
+            "label": "HTTP 401",
+            "expression": "status === 401"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "No response credential fields",
+            "expression": "isObject(json) && !hasKeys(json, [\"password\", \"reset_token\", \"resetToken\", \"token\"])"
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "ID set preserved",
+            "expression": "JSON.stringify(json.map(row => row.id).sort((a,b) => a-b)) === read(\"adminIDs\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "Unauthorized delete leaves the authorized list unchanged",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  },
+  {
+    "id": "C-35",
+    "group": "C",
+    "title": "List still has a stable schema after deletion",
+    "dimension": "Schema",
+    "reference": "FR-19; API §6.1",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/admin/users",
+        "account": "admin",
+        "checks": [
+          {
+            "label": "HTTP 200",
+            "expression": "status === 200"
+          },
+          {
+            "label": "JSON Content-Type",
+            "expression": "contentType.includes(\"application/json\")"
+          },
+          {
+            "label": "JSON array",
+            "expression": "Array.isArray(json)"
+          },
+          {
+            "label": "Identity fields retained",
+            "expression": "Array.isArray(json) && json.length > 0 && json.every(row => Number.isInteger(row.id) && typeof row.name === \"string\" && typeof row.email === \"string\" && typeof row.role === \"string\")"
+          }
+        ]
+      }
+    ],
+    "baseline": false,
+    "defect": "",
+    "review": {
+      "original": "List still has a stable schema after deletion",
+      "verdict": "VALID",
+      "reason": "The proposed oracle uses the documented behavior or the declared fixture, with request setup and checks specified.",
+      "change": ""
+    }
+  }
+]
