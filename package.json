@@ -1,0 +1,14 @@
+{
+  "name": "eshop-hw06-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/run.mjs --engine newman --profile full",
+    "test:local": "node scripts/run.mjs --engine node --profile full",
+    "test:ci": "node scripts/run.mjs --engine newman --profile ci"
+  },
+  "devDependencies": {"newman": "6.2.1"}
+}
