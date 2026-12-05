@@ -1,0 +1,275 @@
+import argparse
+import json
+import os
+import re
+from collections import Counter
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from docx import Document
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.utils import get_column_letter
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+
+ROOT = Path(__file__).resolve().parents[1]
+NAME = "Trương Nhật Đạt"
+STUDENT_ID = "23120231"
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def add_sheet(workbook, title, headers, widths, rows, row_height=46):
+    sheet = workbook.create_sheet(title)
+    sheet.append(headers)
+    for row in rows:
+        sheet.append(row)
+    sheet.freeze_panes = "C2" if len(headers) > 2 else "A2"
+    sheet.auto_filter.ref = sheet.dimensions
+    sheet.sheet_view.showGridLines = False
+    sheet.row_dimensions[1].height = 27
+    sheet.sheet_format.defaultRowHeight = row_height
+    for cell in sheet[1]:
+        cell.fill = PatternFill("solid", fgColor="163653")
+        cell.font = Font(color="FFFFFF", bold=True)
+        cell.alignment = Alignment(vertical="center", wrap_text=True)
+    for col, width in enumerate(widths, 1):
+        sheet.column_dimensions[get_column_letter(col)].width = width
+    for index, row in enumerate(sheet.iter_rows(min_row=2), 2):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+            if index % 2 == 0:
+                cell.fill = PatternFill("solid", fgColor="ECF3FA")
+            if cell.value in ("PASS", "FAIL"):
+                cell.font = Font(bold=True, color="196342" if cell.value == "PASS" else "A22D2A")
+    return sheet
+
+
+def write_workbook(path, cases, run):
+    workbook = Workbook()
+    workbook.remove(workbook.active)
+    executed = {row["id"]: row for row in run["cases"]}
+    summary_rows = []
+    for group in ("A", "B", "C"):
+        selected = [case for case in cases if case["group"] == group]
+        results = Counter(executed[case["id"]]["status"] for case in selected)
+        summary_rows.append([group, len(selected), 0, results["PASS"] + results["FAIL"],
+                             results["PASS"], results["FAIL"], len({case["defect"] for case in selected if case["defect"]})])
+    summary_rows.append(["Tổng", *(sum(row[i] for row in summary_rows) for i in range(1, 7))])
+    sheet = add_sheet(workbook, "Summary",
+                      ["Pool", "AI tạo", "Sinh viên tự thêm", "Đã chạy", "Pass", "Fail", "Bug có bằng chứng"],
+                      [18, 14, 22, 14, 14, 14, 24], summary_rows, 24)
+    for row in [
+        ["Engine", run["engine"]],
+        ["UTC run", run["startedAt"]],
+        ["SUT", run["sutCommit"]],
+        ["Phạm vi chạy", "HTTP nội bộ. Lượt Newman qua TCP chưa có."],
+        ["Sinh viên", f"{NAME} · {STUDENT_ID}"],
+    ]:
+        sheet.append(row)
+        sheet.merge_cells(start_row=sheet.max_row, start_column=2, end_row=sheet.max_row, end_column=7)
+    case_rows = []
+    audit_rows = []
+    for case in cases:
+        result = executed[case["id"]]
+        inputs = []
+        checks = []
+        for step in case["steps"]:
+            entry = f'{step["method"]} {step["path"]}'
+            if step.get("query"):
+                entry += "\nQuery: " + json.dumps(dict(step["query"]), ensure_ascii=False)
+            if step.get("account"):
+                entry += "\nFixture: " + step["account"]
+            if "body" in step:
+                entry += "\n" + json.dumps(step["body"], ensure_ascii=False)
+            inputs.append(entry)
+            checks.append("; ".join(check["label"] for check in step["checks"]))
+        case_rows.append([
+            case["id"], case["group"], case["title"], case["dimension"], case["reference"],
+            "\n\n".join(inputs), "\n\n".join(checks), result["status"], "\n".join(result["actual"]),
+            "\n".join(result["failedChecks"]), case["defect"],
+        ])
+        review = case["review"]
+        audit_rows.append([case["id"], review["original"], review["verdict"], review["reason"],
+                           review["change"], None, None, None])
+    case_sheet = add_sheet(workbook, "Test Cases",
+                           ["Case ID", "Pool", "Tên ca", "Kỹ thuật", "Nguồn oracle", "Request và đầu vào",
+                            "Kiểm tra dự kiến", "Kết quả", "HTTP thực tế", "Assertion fail", "Bug"],
+                           [13, 8, 47, 17, 35, 60, 66, 14, 49, 45, 14], case_rows, 58)
+    for row, case in enumerate(cases, 2):
+        if len(case["steps"]) > 1:
+            case_sheet.row_dimensions[row].height = 40 * len(case["steps"])
+    review_sheet = add_sheet(workbook, "AI Review",
+                             ["Case ID", "Đầu ra / giả định AI", "Đề xuất của AI", "Lý do đề xuất",
+                              "AI đề nghị sửa", "Verdict của sinh viên", "Lý do của sinh viên", "Điều chỉnh"],
+                             [13, 47, 19, 52, 49, 23, 55, 55], audit_rows, 50)
+    verdicts = DataValidation(type="list", formula1='"VALID,INVALID,INCOMPLETE"', allow_blank=True)
+    verdicts.showErrorMessage = True
+    review_sheet.add_data_validation(verdicts)
+    verdicts.add(f"F2:F{review_sheet.max_row}")
+    add_sheet(workbook, "Student Extensions",
+              ["Case ID", "Pool", "Mô tả của sinh viên", "FR/SEC", "Trạng thái đầu và input",
+               "Kỳ vọng kiểm tra được", "Vì sao AI bỏ sót", "Kết quả thực thi"],
+              [21, 8, 45, 18, 55, 53, 45, 26],
+              [[f"{pool}-ST-{index:02}", pool, None, None, None, None, None, None]
+               for pool in ("A", "B", "C") for index in range(1, 6)])
+    workbook.save(path)
+
+
+def render_pdfs(output):
+    fontdir = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    for name, path in (("CourseText", "arial.ttf"), ("CourseBold", "arialbd.ttf"), ("CourseItalic", "ariali.ttf")):
+        pdfmetrics.registerFont(TTFont(name, str(fontdir / path)))
+    pdfmetrics.registerFontFamily("CourseText", normal="CourseText", bold="CourseBold", italic="CourseItalic",
+                                  boldItalic="CourseBold")
+    default = getSampleStyleSheet()
+    navy = colors.HexColor("#163653")
+    styles = {
+        "title": ParagraphStyle("Title", parent=default["Title"], fontName="CourseBold",
+                                fontSize=20, leading=24, textColor=navy, alignment=TA_CENTER, spaceAfter=12),
+        "heading": ParagraphStyle("Heading", parent=default["Heading2"], fontName="CourseBold",
+                                  fontSize=12, leading=15, textColor=navy, spaceBefore=10, spaceAfter=6),
+        "text": ParagraphStyle("Text", parent=default["BodyText"], fontName="CourseText",
+                               fontSize=10.3, leading=13.5, spaceAfter=4),
+        "table": ParagraphStyle("Table", parent=default["BodyText"], fontName="CourseText",
+                                fontSize=9.4, leading=13),
+    }
+
+    def formatted(value):
+        value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
+        value = escape(value.replace("`", ""))
+        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", value)
+
+    def footer(canvas, page):
+        canvas.setFont("CourseText", 8)
+        canvas.setFillColor(navy)
+        canvas.drawString(46, 28, "HW06 · EShop API testing · 23120231")
+        canvas.drawRightString(A4[0] - 46, 28, str(page.page))
+
+    def to_pdf(name, markdown):
+        story, table_rows = [], []
+
+        def flush_table():
+            if table_rows:
+                columns = len(table_rows[0])
+                table = Table(table_rows.copy(), colWidths=[(A4[0] - 92) / columns] * columns, repeatRows=1)
+                table.setStyle(TableStyle([("ROWBACKGROUNDS", (0, 0), (-1, -1), [colors.white, colors.HexColor("#EDF4FA")]),
+                                           ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#D8E7F4")),
+                                           ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                                           ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#CFDCE5"))]))
+                story.extend([table, Spacer(1, 8)])
+                table_rows.clear()
+
+        for raw in markdown.splitlines():
+            if raw.startswith("|"):
+                cells = [cell.strip() for cell in raw.strip("|").split("|")]
+                if not all(re.fullmatch(r":?-+:?", cell) for cell in cells):
+                    table_rows.append([Paragraph(formatted(cell), styles["table"]) for cell in cells])
+                continue
+            flush_table()
+            if not raw.strip():
+                continue
+            if raw.startswith("# "):
+                story.append(Paragraph(formatted(raw[2:]), styles["title"]))
+            elif raw.startswith("##"):
+                story.append(Paragraph(formatted(raw.lstrip("# ")), styles["heading"]))
+            else:
+                story.append(Paragraph(formatted(raw), styles["text"]))
+        flush_table()
+        doc = SimpleDocTemplate(str(output / name), pagesize=A4, topMargin=43, leftMargin=46,
+                                rightMargin=46, bottomMargin=46, title=name.removesuffix(".pdf"),
+                                author=NAME)
+        doc.build(story, onFirstPage=footer, onLaterPages=footer)
+
+    for markdown, pdf in (("report.md", "Report.pdf"), ("cicd.md", "CI-CD.pdf"),
+                          ("bug-report.md", "Bug-Report.pdf"), ("ai-audit-draft.md", "AI-Audit.pdf"),
+                          ("ai-critique-draft.md", "AI-Critique.pdf")):
+        source = (ROOT / "docs" / markdown).read_text(encoding="utf-8")
+        if markdown == "report.md":
+            source += "\n\n" + (ROOT / "docs" / "ai-audit-draft.md").read_text(encoding="utf-8").replace(
+                "# AI Audit Report", "## AI Audit Report", 1)
+        to_pdf(pdf, source)
+
+
+def set_fields(table, values):
+    for row in table.rows:
+        cells = row.cells
+        field = cells[0].text.strip().rstrip(":")
+        if field in values and len(cells) == 2:
+            cells[1].paragraphs[0].add_run(values[field])
+
+
+def write_forms(output, templates, cases):
+    audit_path = next(file for file in templates.glob("*.docx") if file.name.startswith("[AI-02]"))
+    disclosure_path = next(file for file in templates.glob("*.docx") if file.name.startswith("[AI-03]"))
+    values = {"Student name (printed)": NAME, "Student ID": STUDENT_ID,
+              "Assignment ID (e.g., HW#00, HW#02)": "HW06", "Assignment ID": "HW06",
+              "Assignment Title": "API Testing – EShop"}
+    audit = Document(audit_path)
+    set_fields(audit.tables[0], values)
+    set_fields(audit.tables[-1], values)
+    draft_rows = [
+        ["ChatGPT/Codex · 05/12/2026\nExact inputs in the private prompt log.",
+         "105 generated test cases in Excel and postman/cases.json.", "Student review pending",
+         "Check the FR, SEC, fixture and endpoint oracle on each row.", "See the AI Review sheet."],
+        ["ChatGPT/Codex · 05/12/2026\nSame HW06 implementation request.",
+         "Postman collection, scripts, local results, and CI workflow.", "Student review pending",
+         "Distinguish HTTP stream evidence from TCP Newman evidence.", "Newman results and CI URLs pending."],
+        ["ChatGPT/Codex · 05/12/2026\nSame HW06 implementation request.",
+         "Report, defect summaries, pseudocode draft, and AI Critique draft.", "Student review pending",
+         "The diagram and the personal review require student input.", "No signature entered."],
+    ]
+    for row, values_for_row in zip(audit.tables[1].rows[2:], draft_rows):
+        for cell, value in zip(row.cells, values_for_row):
+            cell.text = value
+    for row in [audit.tables[1].rows[1], *audit.tables[1].rows[5:]]:
+        row._tr.getparent().remove(row._tr)
+    audit.add_paragraph(f"AI draft inventory: {len(cases)} cases. Student review and signature pending.")
+    audit.save(output / "AI-02_Audit_Form_DRAFT.docx")
+    disclosure = Document(disclosure_path)
+    set_fields(disclosure.tables[0], values)
+    set_fields(disclosure.tables[-1], values)
+    answers = {
+        10: "ChatGPT/Codex.",
+        15: "Test brainstorming and outlining, drafting, coding, and analysis of backend test results.",
+        20: "See Appendix A, ai/prompt-log.md, for both verbatim prompts.",
+        26: "AI assisted with 105 draft tests, the collection, runner, CI configuration, and report drafting.",
+        32: "AI-assisted verification compared the cases to the SUT specification and ran the pinned backend.",
+        33: "Personal audit, review and signatures are pending. The current runtime evidence uses HTTP streams.",
+        38: "OpenAI. (2026). ChatGPT/Codex [AI assistant]. https://chatgpt.com/",
+    }
+    for index, answer in answers.items():
+        paragraph = disclosure.paragraphs[index]
+        if not re.fullmatch(r"_+", paragraph.text.strip()):
+            raise ValueError(f"Expected blank line {index} in AI-03 template")
+        paragraph.clear()
+        paragraph.add_run(answer)
+    disclosure.save(output / "AI-03_Disclosure_Form_DRAFT.docx")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--templates", type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    cases = read_json(ROOT / "postman" / "cases.json")
+    run = read_json(ROOT / "evidence" / "stream-full" / "results.json")
+    write_workbook(output / "HW06_Test_Cases.xlsx", cases, run)
+    render_pdfs(output)
+    write_forms(output, args.templates, cases)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,50 @@
+# HW06 – API Testing · EShop
+
+**Trương Nhật Đạt · 23120231 · Phân công số 5**
+
+SUT `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Kiểm thử dựa trên `api_specification.md` và các yêu cầu FR, SEC trong `README.md` của SUT.
+
+| Pool | Phạm vi | Endpoint chính |
+|---|---|---|
+| A | FR-05/06 · Tìm kiếm và chi tiết sản phẩm | `GET /api/products?search=`, `GET /api/products/:id` |
+| B | FR-07 · Giỏ hàng | `GET /api/cart`, `POST /api/cart` |
+| C | FR-19 · Quản lý người dùng | `GET /api/admin/users`, `DELETE /api/admin/users/:id` |
+
+## Kết quả đã chạy
+
+| Pool | AI tạo | Sinh viên tự bổ sung đã ghi nhận | Đã chạy | Pass | Fail | Sai lệch chức năng có bằng chứng |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 35 | 0 | 35 | 27 | 8 | 1 |
+| B | 35 | 0 | 35 | 15 | 20 | 2 |
+| C | 35 | 0 | 35 | 29 | 6 | 0 |
+| **Tổng** | **105** | **0** | **105** | **71** | **34** | **3** |
+
+Kết quả trên đến từ bộ chạy Node.js dùng luồng HTTP nội bộ, thực thi Express và SQLite của đúng commit. Trong môi trường hiện tại, truy cập TCP localhost bị từ chối. Bản ghi header của bộ chạy có 141/141 request chứa `X-Student-Id: 23120231`. Hồ sơ Newman, ảnh console và link GitHub Actions đang chờ xác minh.
+
+- [Báo cáo chính](docs/report.md)
+- [Kết quả HTML của lượt chạy nội bộ](evidence/stream-full/report.html)
+- [Báo cáo bug](docs/bug-report.md)
+- [Báo cáo CI/CD](docs/cicd.md)
+- [Các mục sinh viên cần hoàn tất](docs/student-work.md)
+
+## Chạy lại bằng Newman
+
+Cần Git, Node.js 22 và EShop ở đúng commit. Mặc định `scripts/run.mjs` tìm repo ở `../eshop-sut`. Nếu để repo ở chỗ khác, truyền `--sut <đường-dẫn>`. Runner tạo SQLite mới trong `.runtime/` và dùng dữ liệu giả của bài.
+
+```powershell
+npm.cmd install
+node scripts/build.mjs
+node scripts/run.mjs --engine newman --profile full
+```
+
+Kết quả được ghi vào `evidence/newman-full/`. Bộ kiểm tra đầy đủ có thể trả exit code 1 khi phát hiện sai lệch so với kỳ vọng. Mở `report.html` để xem ca nào fail. Dùng `--profile ci` để chạy các ca hồi quy đã chọn và `--negative-control` để kiểm tra pipeline bắt đúng một ca fail.
+
+## Tự đánh giá
+
+| Tiêu chí | Điểm tối đa | Sinh viên tự chấm |
+|---|---:|---|
+| API 1 · Pool A · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
+| API 2 · Pool B · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
+| API 3 · Pool C · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
+| Thiết kế bộ sinh test | 10 | Chờ sơ đồ sinh viên tự vẽ |
+| **Tổng** | **100** | **Chưa xác nhận** |
