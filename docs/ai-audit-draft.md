@@ -12,7 +12,7 @@ I use AI tools for the following tasks.
 | Soạn hồ sơ | Cùng yêu cầu triển khai và dùng mẫu của môn | Báo cáo, Excel, dự thảo AI Critique, AI-02 và AI-03 |
 | Rà soát lần hai và chạy Newman | Yêu cầu kiểm tra ZIP, đối chiếu đề và thư mục template, hoàn tất phần còn thiếu | Kết quả Newman trên localhost, ảnh Postman Console và cập nhật báo cáo, Excel, biểu mẫu |
 
-Các đầu vào được ghi trong log riêng của hồ sơ. Các dòng thiết kế, thực thi và soạn hồ sơ là công việc tách ra trong cùng một yêu cầu. Giờ chính xác của từng tin nhắn cần đối chiếu với lịch sử chat. Ba lượt Newman ngày 05/12/2026 bắt đầu lúc 16:39:31, 16:39:47 và 16:39:51 (UTC+7), theo `results.json` của từng lượt.
+Nhật ký riêng của hồ sơ giữ nguyên văn ba prompt và các đầu ra. Theo lịch sử chat ngày 05/12/2026 (UTC+7), yêu cầu đọc đề gửi lúc 16:16:45, yêu cầu theo phân công lúc 16:24:10 và lượt rà soát bắt đầu lúc 16:38:28. Các mục thiết kế, thực thi ban đầu và soạn hồ sơ nằm trong cùng một yêu cầu. Ba lượt Newman bắt đầu lúc 16:39:31, 16:39:47 và 16:39:51, theo `results.json`.
 
 ## Đối chiếu đã gợi ý bởi AI
 
