@@ -219,8 +219,7 @@ def render_pdfs(output):
         "CI-CD.pdf": [("GitHub Actions · ci-pass · 28/28 pass", "github/actions-ci-pass.png"),
                       ("GitHub Actions · ci-fail · A-01 fail", "github/actions-ci-fail.png")],
         "Bug-Report.pdf": [(f"GitHub Issue #{number} · HW06-0{number}", f"github/issue-HW06-0{number}.png")
-                           for number in range(1, 4)]
-                          + [("Newman · HW06-04 checkout", "screenshots/HW06-04-newman.png")],
+                           for number in range(1, 5)],
     }
     for markdown, pdf in (("report.md", "Report.pdf"), ("cicd.md", "CI-CD.pdf"),
                           ("bug-report.md", "Bug-Report.pdf"), ("ai-audit-draft.md", "AI-Audit.pdf"),

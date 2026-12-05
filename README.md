@@ -34,7 +34,7 @@ Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ li�
 | C | 35 | 5 | 40 | 0 | 0 |
 | **Tổng** | **105** | **15** | **94** | **15** | **11** |
 
-Bảng tổng hợp 120 ca lấy dữ liệu từ hai lượt Newman. Lượt đối chiếu thực thi 15 ca bổ sung và chạy lại 12 ca A/C với kỳ vọng mới, có 103/103 request mang MSSV. 11 ca B được ghi là quan sát từ lượt ban đầu vì API §4.2 thiếu hợp đồng phản hồi lỗi. Mười phiên bản ca bổ sung có chỉnh sửa cùng AI cần sinh viên xác nhận. B-ST-01 phát hiện checkout xong mà giỏ còn hàng, bên cạnh ba bug đã đăng. [Báo cáo lượt đối chiếu](evidence/student-recheck/report.html)
+Bảng tổng hợp 120 ca lấy dữ liệu từ hai lượt Newman. Lượt đối chiếu thực thi 15 ca bổ sung và chạy lại 12 ca A/C với kỳ vọng mới, có 103/103 request mang MSSV. 11 ca B được ghi là quan sát từ lượt ban đầu vì API §4.2 thiếu hợp đồng phản hồi lỗi. Mười phiên bản ca bổ sung có chỉnh sửa cùng AI cần sinh viên xác nhận. B-ST-01 phát hiện checkout xong mà giỏ còn hàng và được ghi là bug thứ tư. [Báo cáo lượt đối chiếu](evidence/student-recheck/report.html) · [GitHub Issue #4](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/4)
 
 - [Báo cáo chính](docs/report.md)
 - [Báo cáo HTML từ lượt chạy Newman](evidence/newman-full/report.html)
@@ -61,7 +61,7 @@ Kết quả được ghi vào `evidence/newman-full/`. Bộ kiểm tra đầy đ
 | Tiêu chí | Điểm tối đa | Sinh viên tự chấm |
 |---|---:|---|
 | API 1 · Pool A · Toàn bộ quy trình | 30 | Chờ sinh viên xác nhận phiên bản ca đã chỉnh |
-| API 2 · Pool B · Toàn bộ quy trình | 30 | Chờ xác nhận ca đã chỉnh và bổ sung issue checkout |
+| API 2 · Pool B · Toàn bộ quy trình | 30 | Chờ sinh viên xác nhận phiên bản ca đã chỉnh |
 | API 3 · Pool C · Toàn bộ quy trình | 30 | Chờ sinh viên xác nhận phiên bản ca đã chỉnh |
 | Thiết kế bộ sinh test | 10 | Đã kèm sơ đồ và pseudocode |
 | **Tổng** | **100** | **Chưa xác nhận** |

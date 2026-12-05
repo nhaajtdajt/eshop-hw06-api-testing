@@ -58,7 +58,7 @@ Lượt Newman `student-review` kiểm tra 27 ca tại cùng commit. Có 12/12 c
 - **HW06-01 · A-22, A-34.** Giá của cùng sản phẩm ID 2 là số ở danh sách và chuỗi ở chi tiết.
 - **HW06-02 · B-04, B-35.** Thêm cùng sản phẩm tạo hai dòng. FR-07 yêu cầu giữ một dòng và cộng dồn số lượng.
 - **HW06-03 · B-16–22.** Cart chấp nhận số lượng ngoài miền hợp lệ. B-16 xác minh giá trị 0 vẫn xuất hiện khi đọc giỏ.
-- **HW06-04 · B-ST-01.** Checkout thành công, trả ID đơn nhưng giỏ còn hàng. Ảnh và báo cáo Newman đã có. GitHub Issue đang chờ xác nhận đăng.
+- **HW06-04 · B-ST-01.** Checkout thành công, trả ID đơn nhưng giỏ còn hàng. [GitHub Issue #4](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/4)
 
 Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với kết quả Newman và ảnh chụp trang issue. 34 ca fail bao gồm cả ca có oracle cần xác nhận, nên tổng số sai lệch chức năng đã được xác minh là 3. [GitHub Issues](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues)
 

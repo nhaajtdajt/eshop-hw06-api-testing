@@ -1,6 +1,6 @@
 # Báo cáo sai lệch API · HW06
 
-SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`, dữ liệu seed và tài khoản giả. Ba sai lệch đã được kiểm chứng bằng Newman tại `http://localhost:3000`. Mỗi GitHub Issue nhúng ảnh phản hồi. Hồ sơ có ảnh chụp riêng của cả ba trang issue.
+SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`, dữ liệu seed và tài khoản giả. Bốn sai lệch đã được kiểm chứng bằng Newman tại `http://localhost:3000`. Mỗi GitHub Issue nhúng ảnh phản hồi và có ảnh trang issue trong hồ sơ.
 
 ## HW06-01 · Giá chi tiết sản phẩm có kiểu khác danh sách
 
@@ -34,9 +34,9 @@ Chạy B-16 với giỏ trống và số lượng 0. Kỳ vọng API từ chối
 
 ## HW06-04 · Giỏ vẫn còn hàng sau checkout thành công
 
-**Pool B · FR-08 · Ca B-ST-01.** Với một giỏ của tài khoản fixture có một món, checkout trả HTTP 200 và có ID đơn. Lượt `GET /api/cart` tiếp theo vẫn trả sản phẩm ID 1, số lượng 1. FR-08 yêu cầu giỏ được xóa sau thanh toán thành công. Bằng chứng nội bộ đã có, GitHub Issue chờ xác nhận đăng.
+**Pool B · FR-08 · Ca B-ST-01.** Với một giỏ của tài khoản fixture có một món, checkout trả HTTP 200 và có ID đơn. Lượt `GET /api/cart` tiếp theo vẫn trả sản phẩm ID 1, số lượng 1. FR-08 yêu cầu giỏ được xóa sau thanh toán thành công.
 
-[Kết quả B-ST-01](../evidence/student-recheck/report.html#B-ST-01) · [Ảnh kết quả Newman](../evidence/screenshots/HW06-04-newman.png)
+[GitHub Issue #4](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/4) · [Ảnh trang issue](../evidence/github/issue-HW06-04.png) · [Kết quả B-ST-01](../evidence/student-recheck/report.html#B-ST-01)
 
 ## Quan sát về hợp đồng phản hồi lỗi
 
