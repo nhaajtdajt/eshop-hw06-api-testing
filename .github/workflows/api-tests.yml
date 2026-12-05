@@ -1,0 +1,54 @@
+name: HW06 API tests
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      run_full_contract:
+        description: Run the full test matrix, including documented defect checks
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out this submission
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the assigned EShop revision
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          ref: 85af3ba875c88283615e22cb108f13e2fccaf0e9
+          path: .runtime/eshop-sut
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Newman
+        run: npm install --no-audit --no-fund
+      - name: Run the Newman baseline
+        shell: bash
+        run: |
+          options=()
+          if [[ -f .github/ci-negative-control ]]; then
+            options+=(--negative-control)
+          fi
+          node scripts/run.mjs --engine newman --profile ci --sut .runtime/eshop-sut --output .ci-output/baseline "${options[@]}"
+      - name: Run full contract on request
+        if: ${{ inputs.run_full_contract }}
+        run: node scripts/run.mjs --engine newman --profile full --sut .runtime/eshop-sut --output .ci-output/full
+      - name: Save per-request evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-${{ github.run_id }}
+          path: .ci-output/
+          if-no-files-found: warn
+          include-hidden-files: true
