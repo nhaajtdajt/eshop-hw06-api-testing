@@ -1,6 +1,6 @@
 # Báo cáo sai lệch API · HW06
 
-SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`, dữ liệu seed và tài khoản giả. Các sai lệch dưới đây đã được kiểm chứng lại bằng Newman tại `http://localhost:3000`. Ảnh trích từ HTML của lượt chạy ghi lại các trường phản hồi cần đối chiếu. Hồ sơ nộp còn cần link và ảnh trên trang GitHub Issues.
+SUT `85af3ba875c88283615e22cb108f13e2fccaf0e9`, dữ liệu seed và tài khoản giả. Ba sai lệch đã được kiểm chứng bằng Newman tại `http://localhost:3000`. Mỗi GitHub Issue nhúng ảnh phản hồi. Hồ sơ có ảnh chụp riêng của cả ba trang issue.
 
 ## HW06-01 · Giá chi tiết sản phẩm có kiểu khác danh sách
 
@@ -10,7 +10,7 @@ Chạy A-34 trên fixture mới và so sánh giá sản phẩm ID 2. Hai request
 
 **Tác động.** Client dùng hợp đồng số có thể cần chuyển kiểu hoặc xử lý không đồng nhất khi đọc chi tiết và danh sách.
 
-[Kết quả A-22](../evidence/newman-full/report.html#A-22) · [Kết quả A-34](../evidence/newman-full/report.html#A-34) · [Ảnh quan sát](../evidence/screenshots/HW06-01-newman.png)
+[GitHub Issue #1](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/1) · [Ảnh trang issue](../evidence/github/issue-HW06-01.png) · [Kết quả A-34](../evidence/newman-full/report.html#A-34)
 
 ## HW06-02 · Thêm trùng tạo hai dòng trong giỏ
 
@@ -20,7 +20,7 @@ Thêm sản phẩm ID 1 với số lượng 1 rồi thêm tiếp số lượng 2
 
 **Tác động.** Trạng thái giỏ khác quy tắc nghiệp vụ. Số dòng và cách tính tổng theo từng dòng có thể khác kỳ vọng của client.
 
-[Kết quả B-04](../evidence/newman-full/report.html#B-04) · [Kết quả B-35](../evidence/newman-full/report.html#B-35) · [Ảnh quan sát](../evidence/screenshots/HW06-02-newman.png)
+[GitHub Issue #2](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/2) · [Ảnh trang issue](../evidence/github/issue-HW06-02.png) · [Kết quả B-04](../evidence/newman-full/report.html#B-04)
 
 ## HW06-03 · Giỏ chấp nhận số lượng dưới mức tối thiểu
 
@@ -30,7 +30,7 @@ Chạy B-16 với giỏ trống và số lượng 0. Kỳ vọng API từ chối
 
 **Tác động.** Giỏ có thể lưu dòng ngoài miền số lượng được yêu cầu.
 
-[Kết quả B-16](../evidence/newman-full/report.html#B-16) · [Ảnh quan sát](../evidence/screenshots/HW06-03-newman.png)
+[GitHub Issue #3](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues/3) · [Ảnh trang issue](../evidence/github/issue-HW06-03.png) · [Kết quả B-16](../evidence/newman-full/report.html#B-16)
 
 ## Quan sát cần thống nhất hợp đồng
 

@@ -4,6 +4,8 @@
 
 SUT `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`. Kiểm thử dựa trên `api_specification.md` và các yêu cầu FR, SEC trong `README.md` của SUT.
 
+[Kho bài làm công khai](https://github.com/nhaajtdajt/eshop-hw06-api-testing)
+
 | Pool | Phạm vi | Endpoint chính |
 |---|---|---|
 | A | FR-05/06 · Tìm kiếm và chi tiết sản phẩm | `GET /api/products?search=`, `GET /api/products/:id` |
@@ -19,7 +21,7 @@ SUT `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`. K
 | C | 35 | 0 | 35 | 29 | 6 | 0 |
 | **Tổng** | **105** | **0** | **105** | **71** | **34** | **3** |
 
-Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ liệu SQLite riêng của đúng commit. Báo cáo ghi nhận 141/141 request có `X-Student-Id: 23120231` và 0 request khởi tạo bị lỗi. Ba sai lệch chức năng có bằng chứng chạy thuộc Pool A và B. Các ca fail dựa trên giả định về mã lỗi vẫn cần người làm bài rà soát.
+Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ liệu SQLite riêng của đúng commit. Báo cáo ghi nhận 141/141 request có `X-Student-Id: 23120231` và 0 request khởi tạo bị lỗi. Ba sai lệch chức năng đã được đăng trên GitHub Issues. Các ca fail dựa trên giả định về mã lỗi vẫn cần người làm bài rà soát. [GitHub Issues](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues)
 
 - [Báo cáo chính](docs/report.md)
 - [Báo cáo HTML từ lượt chạy Newman](evidence/newman-full/report.html)

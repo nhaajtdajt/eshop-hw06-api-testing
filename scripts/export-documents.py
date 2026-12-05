@@ -146,8 +146,9 @@ def render_pdfs(output):
     }
 
     def formatted(value):
-        value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
         value = escape(value.replace("`", ""))
+        value = re.sub(r'\[([^\]]+)\]\((https://[^\s")]+)\)', r'<link href="\2" color="#155085">\1</link>', value)
+        value = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", value)
         return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", value)
 
     def footer(canvas, page):

@@ -11,8 +11,9 @@ I use AI tools for the following tasks.
 | Thực thi và đối chiếu | Cùng yêu cầu triển khai. Cấu hình backend đúng commit và dữ liệu giả | Collection, runner và kết quả thực thu trong `evidence/` |
 | Soạn hồ sơ | Cùng yêu cầu triển khai và dùng mẫu của môn | Báo cáo, Excel, dự thảo AI Critique, AI-02 và AI-03 |
 | Rà soát lần hai và chạy Newman | Yêu cầu kiểm tra ZIP, đối chiếu đề và thư mục template, hoàn tất phần còn thiếu | Kết quả Newman trên localhost, ảnh Postman Console và cập nhật báo cáo, Excel, biểu mẫu |
+| Công khai và kiểm tra GitHub | Xác nhận công khai repo, chạy hai lượt Actions, đăng ba bug và bổ sung bằng chứng vào ZIP | Repo công khai, hai lượt Actions, ba GitHub Issues, ảnh chụp và artifact Newman |
 
-Nhật ký riêng của hồ sơ giữ nguyên văn ba prompt và các đầu ra. Theo lịch sử chat ngày 05/12/2026 (UTC+7), yêu cầu đọc đề gửi lúc 16:16:45, yêu cầu theo phân công lúc 16:24:10 và lượt rà soát bắt đầu lúc 16:38:28. Các mục thiết kế, thực thi ban đầu và soạn hồ sơ nằm trong cùng một yêu cầu. Ba lượt Newman bắt đầu lúc 16:39:31, 16:39:47 và 16:39:51, theo `results.json`.
+Nhật ký riêng của hồ sơ giữ nguyên văn các prompt và đầu ra. Theo lịch sử chat ngày 05/12/2026 (UTC+7), yêu cầu đọc đề gửi lúc 16:16:45, yêu cầu theo phân công lúc 16:24:10, lượt rà soát bắt đầu lúc 16:38:28 và lượt công khai repo bắt đầu lúc 16:48:05. Các mục thiết kế, thực thi ban đầu và soạn hồ sơ nằm trong cùng một yêu cầu. Ba lượt Newman cục bộ bắt đầu lúc 16:39:31, 16:39:47 và 16:39:51, theo `results.json`.
 
 ## Đối chiếu đã gợi ý bởi AI
 

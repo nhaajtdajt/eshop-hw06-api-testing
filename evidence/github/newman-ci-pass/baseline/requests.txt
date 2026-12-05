@@ -1,0 +1,43 @@
+Engine: Newman over TCP
+Profile: ci
+SUT: http://localhost:3000 (85af3ba875c88283615e22cb108f13e2fccaf0e9)
+Started: 2026-12-05T09:49:05.883Z
+BOOT-01  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-02  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-03  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-04  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-05  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-06  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-07  POST   /api/register -> 200 | X-Student-Id: 23120231
+A-01     GET    /api/products -> 200 | X-Student-Id: 23120231
+A-02     GET    /api/products?search=iPhone+15+Pro+Max -> 200 | X-Student-Id: 23120231
+A-03     GET    /api/products?search=Samsung -> 200 | X-Student-Id: 23120231
+A-09     GET    /api/products?search=HW06_No_Match_23120231 -> 200 | X-Student-Id: 23120231
+A-15     GET    /api/products -> 200 | X-Student-Id: 23120231
+A-19     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-23     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+B-01     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-02     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-03     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-05     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-05     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-06     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-08     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-10     GET    /api/cart -> 401 | X-Student-Id: 23120231
+B-11     POST   /api/cart -> 401 | X-Student-Id: 23120231
+C-01     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-02     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-04     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-13     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-15     GET    /api/admin/users -> 401 | X-Student-Id: 23120231
+C-18     DELETE /api/admin/users/900231 -> 401 | X-Student-Id: 23120231
+C-20     DELETE /api/admin/users/5 -> 200 | X-Student-Id: 23120231
+C-21     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-22     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-23     POST   /api/login -> 401 | X-Student-Id: 23120231
+C-25     DELETE /api/admin/users/6 -> 200 | X-Student-Id: 23120231
+C-26     GET    /api/admin/users -> 200 | X-Student-Id: 23120231

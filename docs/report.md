@@ -49,11 +49,11 @@ Newman 6.2.1 thực thi collection Postman qua TCP tại `http://localhost:3000`
 - **HW06-02 · B-04, B-35.** Thêm cùng sản phẩm tạo hai dòng. FR-07 yêu cầu giữ một dòng và cộng dồn số lượng.
 - **HW06-03 · B-16–22.** Cart chấp nhận số lượng ngoài miền hợp lệ. B-16 xác minh giá trị 0 vẫn xuất hiện khi đọc giỏ.
 
-Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với bảng kết quả và ảnh chụp từ báo cáo Newman. 34 ca fail bao gồm cả ca có oracle cần xác nhận, nên tổng số sai lệch chức năng đã được xác minh là 3.
+Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với kết quả Newman và ảnh chụp trang issue. 34 ca fail bao gồm cả ca có oracle cần xác nhận, nên tổng số sai lệch chức năng đã được xác minh là 3. [GitHub Issues](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues)
 
 ## 5. Postman, Newman và CI
 
-Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Newman chạy collection ở chế độ đầy đủ và hồi quy. Hai lượt CI đã kiểm chứng cục bộ và được mô tả trong [báo cáo CI/CD](cicd.md).
+Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Newman chạy collection ở chế độ đầy đủ và hồi quy. GitHub Actions cho kết quả 28/28 ở nhánh chuẩn và 27/28 ở nhánh đối chứng, khớp với kết quả chạy cục bộ. [Lượt chuẩn](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166431) · [Lượt đối chứng](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166677) · [Báo cáo CI/CD](cicd.md)
 
 ## Phụ lục AI
 

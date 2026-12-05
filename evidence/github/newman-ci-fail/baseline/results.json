@@ -1,0 +1,1331 @@
+{
+  "engine": "Newman over TCP",
+  "profile": "ci",
+  "startedAt": "2026-12-05T09:49:06.889Z",
+  "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "baseUrl": "http://localhost:3000",
+  "cases": [
+    {
+      "id": "A-01",
+      "group": "A",
+      "title": "List products without a search parameter",
+      "dimension": "Domain",
+      "status": "FAIL",
+      "requests": 1,
+      "actual": [
+        "GET /api/products: 200"
+      ],
+      "failedChecks": [
+        "HTTP 299"
+      ]
+    },
+    {
+      "id": "A-02",
+      "group": "A",
+      "title": "Exact full-name search",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products?search=iPhone+15+Pro+Max: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "A-03",
+      "group": "A",
+      "title": "Search by a prefix",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products?search=Samsung: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "A-09",
+      "group": "A",
+      "title": "Unknown term returns no rows",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products?search=HW06_No_Match_23120231: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "A-15",
+      "group": "A",
+      "title": "List returns a consistent product schema for each fixture",
+      "dimension": "Schema",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "A-19",
+      "group": "A",
+      "title": "Detail of the smallest existing positive ID",
+      "dimension": "Boundary",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products/1: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "A-23",
+      "group": "A",
+      "title": "Odd-ID detail has the full product schema",
+      "dimension": "Schema",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/products/1: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-01",
+      "group": "B",
+      "title": "A freshly created customer sees an empty cart",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-02",
+      "group": "B",
+      "title": "Posting a seeded product at the minimum valid quantity succeeds",
+      "dimension": "Boundary",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "POST /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-03",
+      "group": "B",
+      "title": "A successful add persists an exact cart row",
+      "dimension": "Schema",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-05",
+      "group": "B",
+      "title": "A different product is visible as its own cart item",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 2,
+      "actual": [
+        "POST /api/cart: 200",
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-06",
+      "group": "B",
+      "title": "The first product remains visible when a different product is added",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-08",
+      "group": "B",
+      "title": "A second valid customer has a separate empty cart",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-09",
+      "group": "B",
+      "title": "Second customer adding their first product does not change the first cart",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 4,
+      "actual": [
+        "GET /api/cart: 200",
+        "POST /api/cart: 200",
+        "GET /api/cart: 200",
+        "GET /api/cart: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-10",
+      "group": "B",
+      "title": "Cart GET rejects a missing Authorization header",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/cart: 401"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "B-11",
+      "group": "B",
+      "title": "Cart POST rejects a missing Authorization header",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "POST /api/cart: 401"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-01",
+      "group": "C",
+      "title": "Admin can list users",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-02",
+      "group": "C",
+      "title": "Default admin is represented in its own list",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-04",
+      "group": "C",
+      "title": "Admin list includes both newly registered test targets",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-13",
+      "group": "C",
+      "title": "No passwords or recovery secrets in the admin list",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-15",
+      "group": "C",
+      "title": "List refuses requests without a bearer credential",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 401"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-18",
+      "group": "C",
+      "title": "Delete refuses missing credentials for an unused ID",
+      "dimension": "Access",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "DELETE /api/admin/users/900231: 401"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-20",
+      "group": "C",
+      "title": "Admin can delete a disposable customer account",
+      "dimension": "Domain",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "DELETE /api/admin/users/5: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-21",
+      "group": "C",
+      "title": "The deleted customer disappears from the list",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-22",
+      "group": "C",
+      "title": "Targeted delete preserves the second customer",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-23",
+      "group": "C",
+      "title": "Deleted user can no longer start a new login",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "POST /api/login: 401"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-25",
+      "group": "C",
+      "title": "Admin delete of the second target has a message-only schema",
+      "dimension": "Schema",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "DELETE /api/admin/users/6: 200"
+      ],
+      "failedChecks": []
+    },
+    {
+      "id": "C-26",
+      "group": "C",
+      "title": "Both disposed targets are absent and seeded admin is present",
+      "dimension": "State",
+      "status": "PASS",
+      "requests": 1,
+      "actual": [
+        "GET /api/admin/users: 200"
+      ],
+      "failedChecks": []
+    }
+  ],
+  "executions": [
+    {
+      "caseId": "BOOT-01",
+      "method": "POST",
+      "address": "/api/login",
+      "status": 200,
+      "responseTime": 26,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Login token was returned",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-02",
+      "method": "POST",
+      "address": "/api/register",
+      "status": 200,
+      "responseTime": 6,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID is a positive integer",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-03",
+      "method": "POST",
+      "address": "/api/login",
+      "status": 200,
+      "responseTime": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Login token was returned",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-04",
+      "method": "POST",
+      "address": "/api/register",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID is a positive integer",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-05",
+      "method": "POST",
+      "address": "/api/login",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Login token was returned",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-06",
+      "method": "POST",
+      "address": "/api/register",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID is a positive integer",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "BOOT-07",
+      "method": "POST",
+      "address": "/api/register",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID is a positive integer",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-01",
+      "method": "GET",
+      "address": "/api/products",
+      "status": 200,
+      "responseTime": 3,
+      "assertions": [
+        {
+          "name": "HTTP 299",
+          "passed": false
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "All five fixture IDs",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-02",
+      "method": "GET",
+      "address": "/api/products?search=iPhone+15+Pro+Max",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Matching IDs = 1",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-03",
+      "method": "GET",
+      "address": "/api/products?search=Samsung",
+      "status": 200,
+      "responseTime": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Matching IDs = 2",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-09",
+      "method": "GET",
+      "address": "/api/products?search=HW06_No_Match_23120231",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Empty product array",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-15",
+      "method": "GET",
+      "address": "/api/products",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "All rows have the product JSON schema",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-19",
+      "method": "GET",
+      "address": "/api/products/1",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON object",
+          "passed": true
+        },
+        {
+          "name": "Expected fixture id",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "A-23",
+      "method": "GET",
+      "address": "/api/products/1",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Detail has the product JSON schema",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-01",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Cart contains 0 row(s)",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-02",
+      "method": "POST",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Nonempty message string",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-03",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Cart contains 1 row(s)",
+          "passed": true
+        },
+        {
+          "name": "Expected item values and types",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-05",
+      "method": "POST",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Nonempty message string",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-05",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Expected item values and types",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-06",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Different IDs both present",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-08",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Cart contains 0 row(s)",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-09",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-09",
+      "method": "POST",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Nonempty message string",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-09",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "First customer snapshot unchanged",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-09",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Cart contains 1 row(s)",
+          "passed": true
+        },
+        {
+          "name": "Expected item values and types",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-10",
+      "method": "GET",
+      "address": "/api/cart",
+      "status": 401,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "B-11",
+      "method": "POST",
+      "address": "/api/cart",
+      "status": 401,
+      "responseTime": 1,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-01",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-02",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Seed admin identity",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-04",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_a is present",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_b is present",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-13",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "No account credential field",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-15",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 401,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-18",
+      "method": "DELETE",
+      "address": "/api/admin/users/900231",
+      "status": 401,
+      "responseTime": 1,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-20",
+      "method": "DELETE",
+      "address": "/api/admin/users/5",
+      "status": 200,
+      "responseTime": 6,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Nonempty message string",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-21",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_a is absent",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-22",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_b is present",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-23",
+      "method": "POST",
+      "address": "/api/login",
+      "status": 401,
+      "responseTime": 2,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-25",
+      "method": "DELETE",
+      "address": "/api/admin/users/6",
+      "status": 200,
+      "responseTime": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "Nonempty message string",
+          "passed": true
+        },
+        {
+          "name": "No response credential fields",
+          "passed": true
+        },
+        {
+          "name": "Exactly a message field",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    },
+    {
+      "caseId": "C-26",
+      "method": "GET",
+      "address": "/api/admin/users",
+      "status": 200,
+      "responseTime": 1,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "JSON Content-Type",
+          "passed": true
+        },
+        {
+          "name": "JSON array",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_a is absent",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID id_delete_b is absent",
+          "passed": true
+        },
+        {
+          "name": "Seed admin retained",
+          "passed": true
+        }
+      ],
+      "studentId": "23120231"
+    }
+  ]
+}
