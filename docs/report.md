@@ -18,6 +18,14 @@ Quy trình tạo bản nháp bằng AI đi từ xác định hợp đồng đế
 
 Bản AI Audit và Excel để riêng đánh giá đề xuất của AI với phán quyết của sinh viên. Các ví dụ cần rà soát gồm A-11 (tìm kiếm rỗng), B-04 (hậu điều kiện gộp dòng), C-13 (ẩn trường mật khẩu) và C-27 (mã lỗi khi ID không tồn tại). Sinh viên cần rà soát 105 ca, ghi lý do và chỉnh sửa, rồi tự đề xuất ít nhất 5 ca mỗi Pool.
 
+| Pool | Phân hoạch và biên | Trạng thái | Kiểm tra truy cập | Schema |
+|---|---:|---:|---:|---:|
+| A | 23 | 2 | 2 | 8 |
+| B | 19 | 8 | 5 | 3 |
+| C | 10 | 9 | 5 | 11 |
+
+Trong sheet **AI Review**, cột Newman ghi kết quả thực thi và cột Ghi chú đối chiếu đánh dấu 23 ca fail cần chốt oracle. Hai cột này cung cấp bằng chứng để sinh viên tự chọn verdict theo chất lượng ca kiểm thử.
+
 ### Quy tắc xác định kết quả mong đợi
 
 - Ví dụ của API mô tả giá dưới dạng số. So sánh cùng một sản phẩm trong list và detail để kiểm tra tính nhất quán, không phụ thuộc chỉ vào một schema suy luận.
@@ -53,7 +61,7 @@ Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với 
 
 ## 5. Postman, Newman và CI
 
-Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Newman chạy collection ở chế độ đầy đủ và hồi quy. GitHub Actions cho kết quả 28/28 ở nhánh chuẩn và 27/28 ở nhánh đối chứng, khớp với kết quả chạy cục bộ. [Lượt chuẩn](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166431) · [Lượt đối chứng](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166677) · [Báo cáo CI/CD](cicd.md)
+Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Postman Local và Postman Console dùng để xác minh header của một request thật. Newman chạy collection ở chế độ đầy đủ và hồi quy. GitHub Actions cho kết quả 28/28 ở nhánh chuẩn và 27/28 ở nhánh đối chứng, khớp với kết quả chạy cục bộ. [Lượt chuẩn](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166431) · [Lượt đối chứng](https://github.com/nhaajtdajt/eshop-hw06-api-testing/actions/runs/47506166677) · [Báo cáo CI/CD](cicd.md)
 
 ## Phụ lục AI
 

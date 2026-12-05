@@ -17,7 +17,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,6 +80,10 @@ def write_workbook(path, cases, run):
         sheet.merge_cells(start_row=sheet.max_row, start_column=2, end_row=sheet.max_row, end_column=7)
     case_rows = []
     audit_rows = []
+    unspecified_status = {f"A-{number:02}" for number in range(24, 30)} | {
+        f"C-{number:02}" for number in range(27, 33)
+    }
+    unspecified_body_validation = {f"B-{number:02}" for number in range(23, 34)}
     for case in cases:
         result = executed[case["id"]]
         inputs = []
@@ -100,8 +104,17 @@ def write_workbook(path, cases, run):
             "\n".join(result["failedChecks"]), case["defect"],
         ])
         review = case["review"]
-        audit_rows.append([case["id"], review["original"], review["verdict"], review["reason"],
-                           review["change"], None, None, None])
+        note = ""
+        if case["id"] in unspecified_status:
+            note = "Cần chốt oracle. Đặc tả không quy định 4xx cho lớp ID này."
+        elif case["id"] in unspecified_body_validation:
+            note = "Cần chốt oracle. Đặc tả nêu mẫu body, chưa nêu đầy đủ phản hồi lỗi."
+        elif result["status"] == "FAIL" and case["defect"]:
+            note = f'Mở báo cáo bug {case["defect"]} và so sánh hậu điều kiện.'
+        elif result["status"] == "FAIL":
+            note = "Đối chiếu quy tắc số lượng. B-16 có thêm bước đọc lại giỏ."
+        audit_rows.append([case["id"], review["original"], result["status"], case["reference"], note,
+                           None, None, None, review["verdict"], review["reason"], review["change"]])
     case_sheet = add_sheet(workbook, "Test Cases",
                            ["Case ID", "Pool", "Tên ca", "Kỹ thuật", "Nguồn oracle", "Request và đầu vào",
                             "Kiểm tra dự kiến", "Kết quả", "HTTP thực tế", "Assertion fail", "Bug"],
@@ -110,13 +123,17 @@ def write_workbook(path, cases, run):
         if len(case["steps"]) > 1:
             case_sheet.row_dimensions[row].height = 40 * len(case["steps"])
     review_sheet = add_sheet(workbook, "AI Review",
-                             ["Case ID", "Đầu ra / giả định AI", "Đề xuất của AI", "Lý do đề xuất",
-                              "AI đề nghị sửa", "Verdict của sinh viên", "Lý do của sinh viên", "Điều chỉnh"],
-                             [13, 47, 19, 52, 49, 23, 55, 55], audit_rows, 50)
+                             ["Case ID", "Đầu ra / giả định AI", "Newman", "Căn cứ FR / API", "Ghi chú đối chiếu",
+                              "Verdict của sinh viên", "Lý do của sinh viên", "Điều chỉnh",
+                              "Đề xuất của AI", "Lý do đề xuất", "AI đề nghị sửa"],
+                             [13, 36, 12, 24, 43, 23, 45, 45, 19, 46, 43], audit_rows, 56)
     verdicts = DataValidation(type="list", formula1='"VALID,INVALID,INCOMPLETE"', allow_blank=True)
     verdicts.showErrorMessage = True
     review_sheet.add_data_validation(verdicts)
     verdicts.add(f"F2:F{review_sheet.max_row}")
+    for row in review_sheet.iter_rows(min_row=2, min_col=6, max_col=8):
+        for cell in row:
+            cell.fill = PatternFill("solid", fgColor="FFF4D6")
     add_sheet(workbook, "Student Extensions",
               ["Case ID", "Pool", "Mô tả của sinh viên", "FR/SEC", "Trạng thái đầu và input",
                "Kỳ vọng kiểm tra được", "Vì sao AI bỏ sót", "Kết quả thực thi"],
@@ -157,7 +174,7 @@ def render_pdfs(output):
         canvas.drawString(46, 28, "HW06 · EShop API testing · 23120231")
         canvas.drawRightString(A4[0] - 46, 28, str(page.page))
 
-    def to_pdf(name, markdown):
+    def to_pdf(name, markdown, screenshots=()):
         story, table_rows = [], []
 
         def flush_table():
@@ -183,15 +200,27 @@ def render_pdfs(output):
             if raw.startswith("# "):
                 story.append(Paragraph(formatted(raw[2:]), styles["title"]))
             elif raw.startswith("##"):
+                if name == "Report.pdf" and raw.startswith("## AI Audit Report"):
+                    story.append(PageBreak())
                 story.append(Paragraph(formatted(raw.lstrip("# ")), styles["heading"]))
             else:
                 story.append(Paragraph(formatted(raw), styles["text"]))
         flush_table()
+        for title, filename in screenshots:
+            picture = ROOT / "evidence" / "github" / filename
+            story.extend([PageBreak(), Paragraph(title, styles["heading"]),
+                          Image(str(picture), width=A4[0] - 104, height=480, kind="proportional")])
         doc = SimpleDocTemplate(str(output / name), pagesize=A4, topMargin=43, leftMargin=46,
                                 rightMargin=46, bottomMargin=46, title=name.removesuffix(".pdf"),
                                 author=NAME)
         doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
+    screenshots = {
+        "CI-CD.pdf": [("GitHub Actions · ci-pass · 28/28 pass", "actions-ci-pass.png"),
+                      ("GitHub Actions · ci-fail · A-01 fail", "actions-ci-fail.png")],
+        "Bug-Report.pdf": [(f"GitHub Issue #{number} · HW06-0{number}", f"issue-HW06-0{number}.png")
+                           for number in range(1, 4)],
+    }
     for markdown, pdf in (("report.md", "Report.pdf"), ("cicd.md", "CI-CD.pdf"),
                           ("bug-report.md", "Bug-Report.pdf"), ("ai-audit-draft.md", "AI-Audit.pdf"),
                           ("ai-critique-draft.md", "AI-Critique.pdf")):
@@ -199,7 +228,7 @@ def render_pdfs(output):
         if markdown == "report.md":
             source += "\n\n" + (ROOT / "docs" / "ai-audit-draft.md").read_text(encoding="utf-8").replace(
                 "# AI Audit Report", "## AI Audit Report", 1)
-        to_pdf(pdf, source)
+        to_pdf(pdf, source, screenshots.get(pdf, ()))
 
 
 def set_fields(table, values):
@@ -238,11 +267,29 @@ def write_forms(output, templates, cases):
             cell.text = value
     for row in [audit.tables[1].rows[1], *audit.tables[1].rows[5:]]:
         row._tr.getparent().remove(row._tr)
+    conclusion = (
+        "AI was effective at turning separate requirements into a traceable collection with reusable fixtures, "
+        "stable case IDs and repeatable Newman checks. Its weakest decisions were about response codes and exact "
+        "response shapes that the specification did not fully define. For example, a missing product ID returned "
+        "HTTP 200, while the proposed oracle expected 4xx without a documented error contract. A cart write also "
+        "required a separate read to verify that duplicate item rows were merged. A useful review process compares "
+        "each expectation with its source, marks assumptions and checks persisted state. The test results then show "
+        "which differences have evidence strong enough to report as defects."
+    )
+    audit.paragraphs[20].clear().add_run(conclusion)
+    for paragraph in audit.paragraphs[21:26]:
+        paragraph._element.getparent().remove(paragraph._element)
     audit.add_paragraph(f"AI draft inventory: {len(cases)} cases. Student review and signature pending.")
-    audit.save(output / "AI-02_Audit_Form_DRAFT.docx")
     disclosure = Document(disclosure_path)
     set_fields(disclosure.tables[0], values)
     set_fields(disclosure.tables[-1], values)
+    category = disclosure.tables[0].rows[4].cells[1].paragraphs[0]
+    category.clear().add_run("Category 4 (AI-Assisted Production, HW06 policy: Open)")
+    checklist = disclosure.paragraphs[14]
+    checked = checklist.text
+    for stage in ("brainstorming", "outlining", "drafting", "feedback", "revision", "coding", "data analysis"):
+        checked = checked.replace(f"[ ] {stage}", f"[x] {stage}")
+    checklist.clear().add_run(checked)
     answers = {
         10: "ChatGPT/Codex.",
         15: "Test brainstorming and outlining, drafting, coding, and analysis of backend test results.",
@@ -258,7 +305,15 @@ def write_forms(output, templates, cases):
             raise ValueError(f"Expected blank line {index} in AI-03 template")
         paragraph.clear()
         paragraph.add_run(answer)
-    disclosure.save(output / "AI-03_Disclosure_Form_DRAFT.docx")
+    for document, filename in ((audit, "AI-02_Audit_Form_DRAFT.docx"),
+                               (disclosure, "AI-03_Disclosure_Form_DRAFT.docx")):
+        signature = next(p for p in document.paragraphs if p.text.strip() == "Signature")
+        signature.paragraph_format.keep_with_next = True
+        for row in document.tables[-1].rows[:-1]:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.keep_with_next = True
+        document.save(output / filename)
 
 
 def main():

@@ -21,6 +21,8 @@ SUT `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`. K
 | C | 35 | 0 | 35 | 29 | 6 | 0 |
 | **Tổng** | **105** | **0** | **105** | **71** | **34** | **3** |
 
+Phạm vi gồm 3 nhóm API theo đề, với 6 HTTP method/path được kiểm tra trực tiếp.
+
 Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ liệu SQLite riêng của đúng commit. Báo cáo ghi nhận 141/141 request có `X-Student-Id: 23120231` và 0 request khởi tạo bị lỗi. Ba sai lệch chức năng đã được đăng trên GitHub Issues. Các ca fail dựa trên giả định về mã lỗi vẫn cần người làm bài rà soát. [GitHub Issues](https://github.com/nhaajtdajt/eshop-hw06-api-testing/issues)
 
 - [Báo cáo chính](docs/report.md)
@@ -46,8 +48,8 @@ Kết quả được ghi vào `evidence/newman-full/`. Bộ kiểm tra đầy đ
 
 | Tiêu chí | Điểm tối đa | Sinh viên tự chấm |
 |---|---:|---|
-| API 1 · Pool A · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
-| API 2 · Pool B · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
-| API 3 · Pool C · Toàn bộ quy trình | 30 | Chờ rà soát và bằng chứng nộp |
+| API 1 · Pool A · Toàn bộ quy trình | 30 | Chờ sinh viên duyệt và bổ sung ca |
+| API 2 · Pool B · Toàn bộ quy trình | 30 | Chờ sinh viên duyệt và bổ sung ca |
+| API 3 · Pool C · Toàn bộ quy trình | 30 | Chờ sinh viên duyệt và bổ sung ca |
 | Thiết kế bộ sinh test | 10 | Chờ sơ đồ sinh viên tự vẽ |
 | **Tổng** | **100** | **Chưa xác nhận** |
