@@ -19,10 +19,10 @@ SUT `ttbhanh/eshop-sut` ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`. K
 | C | 35 | 0 | 35 | 29 | 6 | 0 |
 | **Tổng** | **105** | **0** | **105** | **71** | **34** | **3** |
 
-Kết quả trên đến từ bộ chạy Node.js dùng luồng HTTP nội bộ, thực thi Express và SQLite của đúng commit. Trong môi trường hiện tại, truy cập TCP localhost bị từ chối. Bản ghi header của bộ chạy có 141/141 request chứa `X-Student-Id: 23120231`. Hồ sơ Newman, ảnh console và link GitHub Actions đang chờ xác minh.
+Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ liệu SQLite riêng của đúng commit. Báo cáo ghi nhận 141/141 request có `X-Student-Id: 23120231` và 0 request khởi tạo bị lỗi. Ba sai lệch chức năng có bằng chứng chạy thuộc Pool A và B. Các ca fail dựa trên giả định về mã lỗi vẫn cần người làm bài rà soát.
 
 - [Báo cáo chính](docs/report.md)
-- [Kết quả HTML của lượt chạy nội bộ](evidence/stream-full/report.html)
+- [Báo cáo HTML từ lượt chạy Newman](evidence/newman-full/report.html)
 - [Báo cáo bug](docs/bug-report.md)
 - [Báo cáo CI/CD](docs/cicd.md)
 - [Các mục sinh viên cần hoàn tất](docs/student-work.md)
@@ -32,7 +32,7 @@ Kết quả trên đến từ bộ chạy Node.js dùng luồng HTTP nội bộ,
 Cần Git, Node.js 22 và EShop ở đúng commit. Mặc định `scripts/run.mjs` tìm repo ở `../eshop-sut`. Nếu để repo ở chỗ khác, truyền `--sut <đường-dẫn>`. Runner tạo SQLite mới trong `.runtime/` và dùng dữ liệu giả của bài.
 
 ```powershell
-npm.cmd install
+npm.cmd ci
 node scripts/build.mjs
 node scripts/run.mjs --engine newman --profile full
 ```

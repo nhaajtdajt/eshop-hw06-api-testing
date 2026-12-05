@@ -32,7 +32,7 @@ Bản AI Audit và Excel để riêng đánh giá đề xuất của AI với ph
 
 ## 3. Thực thi và kết quả
 
-Bộ chạy dự phòng đọc cùng các request và assertion đã xuất cho Postman. Node HTTP xử lý thông điệp qua luồng trong tiến trình và thực thi route Express, body parser, xác thực và SQLite của SUT. Môi trường sandbox trả `EACCES` cho kết nối TCP loopback, và npm không phân giải được registry để cài Newman. Bằng chứng hiện có là lượt chạy dự phòng. Bước Newman qua TCP cần thực hiện trên máy có quyền kết nối.
+Newman 6.2.1 thực thi collection Postman qua TCP tại `http://localhost:3000` ngày 05/12/2026. Runner kiểm tra commit, tạo bản sao backend với SQLite riêng và chỉ mở server trên loopback. Lượt chạy dùng dữ liệu seed và tài khoản kiểm thử do collection tạo.
 
 | Pool | Ca định nghĩa | Ca chạy | Pass | Fail |
 |---|---:|---:|---:|---:|
@@ -41,7 +41,7 @@ Bộ chạy dự phòng đọc cùng các request và assertion đã xuất cho 
 | C | 35 | 35 | 29 | 6 |
 | Tổng | 105 | 105 | 71 | 34 |
 
-141/141 request trong collection có header sinh viên. Không có request fixture bị fail. `evidence/stream-full/results.json` giữ trạng thái HTTP và tên assertion. `evidence/stream-full/report.html` trình bày kết quả từng ca, cùng một số trường quan sát đã lọc. `requests.txt` ghi lại method, đường dẫn, status và header sinh viên.
+141/141 request trong collection có header sinh viên. Không có request fixture bị fail. `evidence/newman-full/results.json` giữ trạng thái HTTP và tên assertion. `evidence/newman-full/report.html` trình bày kết quả từng ca và các trường quan sát đã lọc. `requests.txt` ghi lại method, đường dẫn, status và header sinh viên. Lượt HTTP nội bộ ban đầu được lưu trong `evidence/stream-full/` để đối chiếu.
 
 ## 4. Sai lệch có bằng chứng
 
@@ -49,12 +49,12 @@ Bộ chạy dự phòng đọc cùng các request và assertion đã xuất cho 
 - **HW06-02 · B-04, B-35.** Thêm cùng sản phẩm tạo hai dòng. FR-07 yêu cầu giữ một dòng và cộng dồn số lượng.
 - **HW06-03 · B-16–22.** Cart chấp nhận số lượng ngoài miền hợp lệ. B-16 xác minh giá trị 0 vẫn xuất hiện khi đọc giỏ.
 
-Xem [báo cáo bug](bug-report.md) để đối chiếu số liệu, bằng chứng và mục cần đăng GitHub Issues.
+Xem [báo cáo bug](bug-report.md) để đối chiếu từng sai lệch với bảng kết quả và ảnh chụp từ báo cáo Newman. 34 ca fail bao gồm cả ca có oracle cần xác nhận, nên tổng số sai lệch chức năng đã được xác minh là 3.
 
 ## 5. Postman, Newman và CI
 
-Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Collection có chế độ chạy toàn bộ và chế độ hồi quy. Chi tiết đối chiếu ở [báo cáo CI/CD](cicd.md).
+Postman collection v2.1 chia thư mục theo Pool và theo ca. Biến môi trường chứa URL local, MSSV và dữ liệu giả. Biến collection chứa token hoặc ID fixture trong bộ nhớ trong lượt chạy. Pre-request script đặt header, test script kiểm tra HTTP, JSON, trạng thái và dữ liệu. Newman chạy collection ở chế độ đầy đủ và hồi quy. Hai lượt CI đã kiểm chứng cục bộ và được mô tả trong [báo cáo CI/CD](cicd.md).
 
 ## Phụ lục AI
 
-Khai báo dùng ChatGPT/Codex cho nghiên cứu đề, bản nháp test, mã sinh collection, mã runner, tổng hợp kết quả và soạn tài liệu. Xem AI Audit và AI Critique riêng trong hồ sơ nộp. Excel có sheet để ghi phán quyết và phần ca do sinh viên tự thiết kế. Sơ đồ bộ sinh test cần được sinh viên tự vẽ dựa trên quyết định thiết kế của mình.
+Khai báo dùng ChatGPT/Codex cho nghiên cứu đề, bản nháp test, mã sinh collection, mã runner, tổng hợp kết quả và soạn tài liệu. Xem [AI Audit](ai-audit-draft.md) và [AI Critique](ai-critique-draft.md). Excel có sheet để ghi phán quyết và phần ca do sinh viên tự thiết kế. Sơ đồ bộ sinh test cần được sinh viên tự vẽ dựa trên quyết định thiết kế của mình.

@@ -73,7 +73,7 @@ def write_workbook(path, cases, run):
         ["Engine", run["engine"]],
         ["UTC run", run["startedAt"]],
         ["SUT", run["sutCommit"]],
-        ["Phạm vi chạy", "HTTP nội bộ. Lượt Newman qua TCP chưa có."],
+        ["URL kiểm thử", run["baseUrl"]],
         ["Sinh viên", f"{NAME} · {STUDENT_ID}"],
     ]:
         sheet.append(row)
@@ -212,19 +212,22 @@ def set_fields(table, values):
 def write_forms(output, templates, cases):
     audit_path = next(file for file in templates.glob("*.docx") if file.name.startswith("[AI-02]"))
     disclosure_path = next(file for file in templates.glob("*.docx") if file.name.startswith("[AI-03]"))
-    values = {"Student name (printed)": NAME, "Student ID": STUDENT_ID,
+    values = {"Student name (printed)": NAME, "Student name": NAME, "Student ID": STUDENT_ID,
               "Assignment ID (e.g., HW#00, HW#02)": "HW06", "Assignment ID": "HW06",
               "Assignment Title": "API Testing – EShop"}
     audit = Document(audit_path)
     set_fields(audit.tables[0], values)
     set_fields(audit.tables[-1], values)
+    audit.tables[0].rows[6].cells[1].paragraphs[0].add_run("ChatGPT/Codex")
+    for run in audit.tables[0].rows[7].cells[1].paragraphs[0].runs:
+        run.text = run.text.replace("[ ] Yes", "[x] Yes")
     draft_rows = [
         ["ChatGPT/Codex · 05/12/2026\nExact inputs in the private prompt log.",
          "105 generated test cases in Excel and postman/cases.json.", "Student review pending",
          "Check the FR, SEC, fixture and endpoint oracle on each row.", "See the AI Review sheet."],
         ["ChatGPT/Codex · 05/12/2026\nSame HW06 implementation request.",
          "Postman collection, scripts, local results, and CI workflow.", "Student review pending",
-         "Distinguish HTTP stream evidence from TCP Newman evidence.", "Newman results and CI URLs pending."],
+         "Compare Newman findings against the SUT specification.", "Newman on localhost. See evidence/newman-full/."],
         ["ChatGPT/Codex · 05/12/2026\nSame HW06 implementation request.",
          "Report, defect summaries, pseudocode draft, and AI Critique draft.", "Student review pending",
          "The diagram and the personal review require student input.", "No signature entered."],
@@ -242,10 +245,10 @@ def write_forms(output, templates, cases):
     answers = {
         10: "ChatGPT/Codex.",
         15: "Test brainstorming and outlining, drafting, coding, and analysis of backend test results.",
-        20: "See Appendix A, ai/prompt-log.md, for both verbatim prompts.",
+        20: "See the private appendix at ai/prompt-log.md for the recorded prompts.",
         26: "AI assisted with 105 draft tests, the collection, runner, CI configuration, and report drafting.",
         32: "AI-assisted verification compared the cases to the SUT specification and ran the pinned backend.",
-        33: "Personal audit, review and signatures are pending. The current runtime evidence uses HTTP streams.",
+        33: "Newman ran 105 cases on localhost. Personal review and signatures are pending.",
         38: "OpenAI. (2026). ChatGPT/Codex [AI assistant]. https://chatgpt.com/",
     }
     for index, answer in answers.items():
@@ -265,7 +268,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     cases = read_json(ROOT / "postman" / "cases.json")
-    run = read_json(ROOT / "evidence" / "stream-full" / "results.json")
+    run = read_json(ROOT / "evidence" / "newman-full" / "results.json")
     write_workbook(output / "HW06_Test_Cases.xlsx", cases, run)
     render_pdfs(output)
     write_forms(output, args.templates, cases)
