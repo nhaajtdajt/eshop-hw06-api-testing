@@ -23,6 +23,7 @@ Newman chạy trên `http://localhost:3000` với Express và cơ sở dữ li�
 
 - [Báo cáo chính](docs/report.md)
 - [Báo cáo HTML từ lượt chạy Newman](evidence/newman-full/report.html)
+- [Ảnh Postman Console xác minh header MSSV](evidence/screenshots/Postman-Console-X-Student-Id.jpg)
 - [Báo cáo bug](docs/bug-report.md)
 - [Báo cáo CI/CD](docs/cicd.md)
 - [Các mục sinh viên cần hoàn tất](docs/student-work.md)

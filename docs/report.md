@@ -41,7 +41,7 @@ Newman 6.2.1 thực thi collection Postman qua TCP tại `http://localhost:3000`
 | C | 35 | 35 | 29 | 6 |
 | Tổng | 105 | 105 | 71 | 34 |
 
-141/141 request trong collection có header sinh viên. Không có request fixture bị fail. `evidence/newman-full/results.json` giữ trạng thái HTTP và tên assertion. `evidence/newman-full/report.html` trình bày kết quả từng ca và các trường quan sát đã lọc. `requests.txt` ghi lại method, đường dẫn, status và header sinh viên. Lượt HTTP nội bộ ban đầu được lưu trong `evidence/stream-full/` để đối chiếu.
+141/141 request trong collection có header sinh viên. Không có request fixture bị fail. `evidence/newman-full/results.json` giữ trạng thái HTTP và tên assertion. `evidence/newman-full/report.html` trình bày kết quả từng ca và các trường quan sát đã lọc. `requests.txt` ghi lại method, đường dẫn, status và header sinh viên. Ảnh `evidence/screenshots/Postman-Console-X-Student-Id.jpg` ghi lượt kiểm tra riêng bằng Postman Local với `GET /api/products`. Ảnh cho thấy dòng log của pre-request script, header đã gửi và HTTP 200.
 
 ## 4. Sai lệch có bằng chứng
 

@@ -10,7 +10,7 @@ I use AI tools for the following tasks.
 | Thiết kế ba nhóm test | Phân công số 5, đặc tả EShop và yêu cầu của đề | 105 ca, request và assertion trong `postman/cases.json` và workbook |
 | Thực thi và đối chiếu | Cùng yêu cầu triển khai. Cấu hình backend đúng commit và dữ liệu giả | Collection, runner và kết quả thực thu trong `evidence/` |
 | Soạn hồ sơ | Cùng yêu cầu triển khai và dùng mẫu của môn | Báo cáo, Excel, dự thảo AI Critique, AI-02 và AI-03 |
-| Rà soát lần hai và chạy Newman | Yêu cầu kiểm tra ZIP, đối chiếu đề và thư mục template, hoàn tất phần còn thiếu | Kết quả Newman trên localhost, ảnh quan sát phản hồi và cập nhật báo cáo, Excel, biểu mẫu |
+| Rà soát lần hai và chạy Newman | Yêu cầu kiểm tra ZIP, đối chiếu đề và thư mục template, hoàn tất phần còn thiếu | Kết quả Newman trên localhost, ảnh Postman Console và cập nhật báo cáo, Excel, biểu mẫu |
 
 Các đầu vào được ghi trong log riêng của hồ sơ. Các dòng thiết kế, thực thi và soạn hồ sơ là công việc tách ra trong cùng một yêu cầu. Giờ chính xác của từng tin nhắn cần đối chiếu với lịch sử chat. Ba lượt Newman ngày 05/12/2026 bắt đầu lúc 16:39:31, 16:39:47 và 16:39:51 (UTC+7), theo `results.json` của từng lượt.
 
