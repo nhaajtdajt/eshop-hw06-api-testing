@@ -1,0 +1,179 @@
+Engine: Node.js in-process HTTP stream runner (no TCP)
+Profile: full
+SUT: http://localhost:3000 (85af3ba875c88283615e22cb108f13e2fccaf0e9)
+Started: 2026-12-05T09:29:55.930Z
+BOOT-01  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-02  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-03  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-04  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-05  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-06  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-07  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-08  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-09  POST   /api/login -> 200 | X-Student-Id: 23120231
+BOOT-10  POST   /api/register -> 200 | X-Student-Id: 23120231
+BOOT-11  POST   /api/register -> 200 | X-Student-Id: 23120231
+A-01     GET    /api/products -> 200 | X-Student-Id: 23120231
+A-02     GET    /api/products?search=iPhone+15+Pro+Max -> 200 | X-Student-Id: 23120231
+A-03     GET    /api/products?search=Samsung -> 200 | X-Student-Id: 23120231
+A-04     GET    /api/products?search=Book+Pro -> 200 | X-Student-Id: 23120231
+A-05     GET    /api/products?search=iphone -> 200 | X-Student-Id: 23120231
+A-06     GET    /api/products?search=B%C3%A0n+ph%C3%ADm -> 200 | X-Student-Id: 23120231
+A-07     GET    /api/products?search=Pro+2 -> 200 | X-Student-Id: 23120231
+A-08     GET    /api/products?search=Pro -> 200 | X-Student-Id: 23120231
+A-09     GET    /api/products?search=HW06_No_Match_23120231 -> 200 | X-Student-Id: 23120231
+A-10     GET    /api/products?search=Q -> 200 | X-Student-Id: 23120231
+A-11     GET    /api/products?search= -> 200 | X-Student-Id: 23120231
+A-12     GET    /api/products?search=AbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProductAbsentProduct -> 200 | X-Student-Id: 23120231
+A-13     GET    /api/products?search=24 -> 200 | X-Student-Id: 23120231
+A-14     GET    /api/products?search=Ph%E1%BB%A5+ki%E1%BB%87n -> 200 | X-Student-Id: 23120231
+A-15     GET    /api/products -> 200 | X-Student-Id: 23120231
+A-16     GET    /api/products?search=no-schema-match-2026 -> 200 | X-Student-Id: 23120231
+A-17     GET    /api/products?search=iPhone -> 200 | X-Student-Id: 23120231
+A-18     GET    /api/products?search=Galax -> 200 | X-Student-Id: 23120231
+A-18     GET    /api/products?search=AirPods -> 200 | X-Student-Id: 23120231
+A-19     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-20     GET    /api/products/5 -> 200 | X-Student-Id: 23120231
+A-21     GET    /api/products/3 -> 200 | X-Student-Id: 23120231
+A-22     GET    /api/products/2 -> 200 | X-Student-Id: 23120231
+A-23     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-24     GET    /api/products/900001 -> 200 | X-Student-Id: 23120231
+A-25     GET    /api/products/0 -> 200 | X-Student-Id: 23120231
+A-26     GET    /api/products/-1 -> 200 | X-Student-Id: 23120231
+A-27     GET    /api/products/1.25 -> 200 | X-Student-Id: 23120231
+A-28     GET    /api/products/catalog -> 200 | X-Student-Id: 23120231
+A-29     GET    /api/products/999999999999999999999 -> 200 | X-Student-Id: 23120231
+A-30     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-31     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-32     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+A-33     GET    /api/products?search=HW06+Fixture+Atlas -> 200 | X-Student-Id: 23120231
+A-33     POST   /api/products -> 200 | X-Student-Id: 23120231
+A-33     GET    /api/products?search=HW06+Fixture+Atlas -> 200 | X-Student-Id: 23120231
+A-33     PUT    /api/products/6 -> 200 | X-Student-Id: 23120231
+A-33     GET    /api/products?search=HW06+Fixture+Atlas -> 200 | X-Student-Id: 23120231
+A-33     GET    /api/products?search=HW06+Fixture+Voyager -> 200 | X-Student-Id: 23120231
+A-33     DELETE /api/products/6 -> 200 | X-Student-Id: 23120231
+A-33     GET    /api/products?search=HW06+Fixture+Voyager -> 200 | X-Student-Id: 23120231
+A-34     GET    /api/products?search=Samsung+Galaxy+S24+Ultra -> 200 | X-Student-Id: 23120231
+A-34     GET    /api/products/2 -> 200 | X-Student-Id: 23120231
+A-35     GET    /api/products/1 -> 200 | X-Student-Id: 23120231
+B-01     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-02     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-03     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-04     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-04     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-05     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-05     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-06     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-07     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-07     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-08     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-09     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-10     GET    /api/cart -> 401 | X-Student-Id: 23120231
+B-11     POST   /api/cart -> 401 | X-Student-Id: 23120231
+B-12     GET    /api/cart -> 403 | X-Student-Id: 23120231
+B-13     POST   /api/cart -> 403 | X-Student-Id: 23120231
+B-14     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-15     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-16     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-16     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-17     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-18     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-19     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-20     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-21     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-22     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-23     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-24     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-25     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-26     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-27     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-28     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-29     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-30     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-31     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-32     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-33     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-34     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-34     POST   /api/cart -> 401 | X-Student-Id: 23120231
+B-34     GET    /api/cart -> 200 | X-Student-Id: 23120231
+B-35     POST   /api/cart -> 200 | X-Student-Id: 23120231
+B-35     GET    /api/cart -> 200 | X-Student-Id: 23120231
+C-01     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-02     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-03     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-04     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-05     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-06     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-07     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-08     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-09     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-10     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-11     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-12     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-13     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-14     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-15     GET    /api/admin/users -> 401 | X-Student-Id: 23120231
+C-16     GET    /api/admin/users -> 403 | X-Student-Id: 23120231
+C-17     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-17     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-18     DELETE /api/admin/users/900231 -> 401 | X-Student-Id: 23120231
+C-19     DELETE /api/admin/users/900231 -> 403 | X-Student-Id: 23120231
+C-20     DELETE /api/admin/users/7 -> 200 | X-Student-Id: 23120231
+C-21     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-22     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-23     POST   /api/login -> 401 | X-Student-Id: 23120231
+C-24     DELETE /api/admin/users/7 -> 200 | X-Student-Id: 23120231
+C-24     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-25     DELETE /api/admin/users/8 -> 200 | X-Student-Id: 23120231
+C-26     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-27     DELETE /api/admin/users/900231 -> 200 | X-Student-Id: 23120231
+C-28     DELETE /api/admin/users/0 -> 200 | X-Student-Id: 23120231
+C-29     DELETE /api/admin/users/-1 -> 200 | X-Student-Id: 23120231
+C-30     DELETE /api/admin/users/1.25 -> 200 | X-Student-Id: 23120231
+C-31     DELETE /api/admin/users/missing-user -> 200 | X-Student-Id: 23120231
+C-32     DELETE /api/admin/users/999999999999999999999 -> 200 | X-Student-Id: 23120231
+C-33     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-33     DELETE /api/admin/users/missing-user -> 200 | X-Student-Id: 23120231
+C-33     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-34     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-34     DELETE /api/admin/users/900231 -> 401 | X-Student-Id: 23120231
+C-34     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+C-35     GET    /api/admin/users -> 200 | X-Student-Id: 23120231
+FAIL A-22: Expected fixture price
+FAIL A-24: HTTP client error (4xx)
+FAIL A-25: HTTP client error (4xx)
+FAIL A-26: HTTP client error (4xx)
+FAIL A-27: HTTP client error (4xx)
+FAIL A-28: HTTP client error (4xx)
+FAIL A-29: HTTP client error (4xx)
+FAIL A-34: Price equals list value without type coercion
+FAIL B-04: Cart contains 1 row(s); Product 1 appears in 1 row(s) with quantity 3
+FAIL B-16: HTTP client error (4xx); Cart contains 0 row(s)
+FAIL B-17: HTTP client error (4xx)
+FAIL B-18: HTTP client error (4xx)
+FAIL B-19: HTTP client error (4xx)
+FAIL B-20: HTTP client error (4xx)
+FAIL B-21: HTTP client error (4xx)
+FAIL B-22: HTTP client error (4xx)
+FAIL B-23: HTTP client error (4xx)
+FAIL B-24: HTTP client error (4xx)
+FAIL B-25: HTTP client error (4xx)
+FAIL B-26: HTTP client error (4xx)
+FAIL B-27: HTTP client error (4xx)
+FAIL B-28: HTTP client error (4xx)
+FAIL B-29: HTTP client error (4xx)
+FAIL B-30: HTTP client error (4xx)
+FAIL B-31: HTTP client error (4xx)
+FAIL B-32: HTTP client error (4xx)
+FAIL B-33: HTTP client error (4xx)
+FAIL B-35: Cart contains 1 row(s); Product 1 appears in 1 row(s) with quantity 2
+FAIL C-27: HTTP client error (4xx)
+FAIL C-28: HTTP client error (4xx)
+FAIL C-29: HTTP client error (4xx)
+FAIL C-30: HTTP client error (4xx)
+FAIL C-31: HTTP client error (4xx)
+FAIL C-32: HTTP client error (4xx)
